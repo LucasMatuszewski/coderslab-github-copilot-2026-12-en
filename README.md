@@ -1,3 +1,28 @@
+# UPDATES !!!
+
+## During the workshop (9 December 2026)
+
+**Work from the workshop:**
+
+- Coders Lab design system extracted with the Playwright CLI: [PR #1](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en/pull/1), branch `feat/coderslab-design-system`.
+- Legacy codebase artifacts for `app/src` (RepoMap, Repomix pack and Graphify code graph): [PR #2](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en/pull/2), branch `agents/legacy-codebase-workflow-visualization`.
+- The `main` branch stays the starting point of the course, with materials and updates.
+
+**New answers to your questions:**
+
+- [How long does Copilot's cache last, and is it shared between sessions?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/questions.html#prompt-cache)
+- [Do Assisted permissions and Claude's Auto Mode cost extra in VS Code?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/questions.html#auto-mode-cost)
+- Full research with sources: [prompt cache and sessions](course-materials/Research/copilot-prompt-cache-and-sessions-2026-12-09.md), [Assisted permissions and Claude Auto Mode costs](course-materials/Research/copilot-assisted-permissions-and-claude-auto-mode-billing-2026-12-09.md).
+- Updated slides: [Copilot permissions](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_03_Tools.html#3), [compaction and prompt cache](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_02_AI_Basics.html#18).
+
+**AI code review in GitHub Actions (PR-Agent):**
+
+- New [OpenRouter workflow](.github/workflows/pr-agent-openrouter-review.yml) with GPT-6 Luna: one repository secret with your OpenRouter key.
+- The [Azure AI Foundry workflow](.github/workflows/pr-agent-azure-ai-foundry-review.yml) for models deployed in your company's Azure.
+- Each one runs only when its secret is set. Setup for both: [GitHub review workflows](course-materials/cicd-headless/github-actions/README.md).
+
+---
+
 # Advanced Work with GitHub Copilot (Coders Lab)
 
 **Course materials: [devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/)**

@@ -55,7 +55,7 @@ The endpoint is a variable, so the same pipeline works with another provider:
 | Azure OpenAI (v1 API) | `https://YOUR-RESOURCE.openai.azure.com/openai/v1` | your **deployment name** |
 | Any other OpenAI-compatible gateway | its `/v1` base URL | its model ID |
 
-Only the OpenRouter row was run by the course. On GitHub, the ready [OpenRouter workflow](../github-actions/README.md) needs only one repository secret with your OpenRouter key.
+Only the OpenRouter row was run by the course. On GitHub, the ready [OpenRouter workflow](../github-actions/README.md) needs only one repository secret with your OpenRouter key; for Azure with the native deployment configuration (resource root URL, separate deployment and API version), use the live-tested [Azure AI Foundry workflow](../github-actions/README.md#option-b-azure-ai-foundry-your-companys-azure) instead.
 
 How the variables reach PR-Agent: the key becomes `OPENAI__KEY`, the base URL becomes `OPENAI__API_BASE`, and the model becomes `CONFIG__MODEL=openai/<REVIEW_MODEL>`. The `openai/` prefix tells PR-Agent to use its OpenAI-compatible client; with OpenRouter the full value is therefore `openai/openai/gpt-6-luna`, which is correct.
 

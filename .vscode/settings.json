@@ -1,0 +1,7 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^(?:Remove-Item|ri|rd|rmdir|rm)\\s+(?:-(?:Recurse|Force|r|f|fo|rf|fr|Path|LiteralPath)\\s+)*[\"']?(?:\\.[\\\\/])?(?:(?!\\.\\.)[\\w.-]+[\\\\/])*node_modules[\\\\/]?[\"']?(?:\\s+-(?:Recurse|Force|r|f|fo|rf|fr))*$/i": true,
+        "/^(?:rmdir|rd)\\s+(?:\\/[sq]\\s+)+[\"']?(?:\\.[\\\\/])?(?:(?!\\.\\.)[\\w.-]+[\\\\/])*node_modules[\\\\/]?[\"']?$/i": true
+    },
+    "chat.permissions.assisted.instructions": "Deleting node_modules folders inside the workspace doesn't need my approval."
+}

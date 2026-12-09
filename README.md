@@ -55,7 +55,9 @@ npm run build
 
 ## Getting started (Windows / VS Code)
 
-Clone the repository. To push your own changes and try the Copilot cloud agent, first create [your own fork on GitHub](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en/fork) and clone its HTTPS address instead. Open PowerShell in the folder where you keep projects and run the commands in order:
+You also need the [GitHub CLI](https://cli.github.com/) (`gh`): agents use it as a tool for issues, pull requests and CI, and Exercise 0 sets it up with a fine-grained personal access token scoped to your fork (steps on the [exercises page](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/exercises.html#ex-s00)).
+
+Clone the repository. To push your own changes and try the Copilot cloud agent, first create [your own fork on GitHub](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en/fork) and clone it with `gh repo clone YOUR-LOGIN/coderslab-github-copilot-2026-12-en` instead. Open PowerShell in the folder where you keep projects and run the commands in order:
 
 ```powershell
 git clone https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en.git

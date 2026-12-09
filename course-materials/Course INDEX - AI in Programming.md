@@ -392,6 +392,8 @@ Polish-language creators and channels; the video titles below are the original P
 - **Copilot CLI subagents**: `/tasks` (tree of subagents, teleport into one), `/subagents` (model per agent), `/fleet` (parallel execution)
 - **Can everything from the course run in VS Code?** Almost: Claude Code in VS Code is the same CLI; Copilot has agent modes + `runSubagent`; headless CI, worktree fleets with a multiplexer and Beads stay in the terminal
 - All setting IDs, limits and the full answers: [copilot-vscode-autopilot-permissions-subagents.md](Research/copilot-vscode-autopilot-permissions-subagents.md)
+- **Assisted permissions cost (verified 2026-12-09)**: each review is a separate GPT Luna request, about 0.1 AI Credits or less; BYOK uses your session model and provider. **Claude agent Auto Mode** in VS Code (`github.copilot.chat.claudeAgent.allowAutoPermissions`, Preview) uses Claude's own classifier; free server-side checks on a Claude subscription, on Copilot-routed Claude models assume AI Credits (undocumented): [copilot-assisted-permissions-and-claude-auto-mode-billing-2026-12-09.md](Research/copilot-assisted-permissions-and-claude-auto-mode-billing-2026-12-09.md)
+- **Prompt cache in Copilot (verified 2026-12-09)**: no single TTL published (inactivity-based, sometimes minutes); cached input about 10% of input price; never shared between conversations; model, effort or MCP changes mid-session break it: [copilot-prompt-cache-and-sessions-2026-12-09.md](Research/copilot-prompt-cache-and-sessions-2026-12-09.md)
 
 ---
 

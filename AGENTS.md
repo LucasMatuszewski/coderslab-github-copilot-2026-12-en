@@ -2,16 +2,16 @@
 
 ## Project
 
-This is a **course project** for the "Zaawansowana praca z GitHub Copilot" workshop organized by Coders Lab, 4 hours (7 December 2026, 13:00-17:00 Europe/Warsaw, break 15:00-15:15), remote. The primary taught tool is **GitHub Copilot** (in VS Code, with Copilot CLI optional); bonus materials in `course-materials/` also cover Claude Code, OpenAI Codex CLI and other agents for later use.
+This is a **course project** for the "Advanced Work with GitHub Copilot" workshop organized by Coders Lab, 1 day (9 December 2026, 09:00-17:00 Europe/Warsaw, breaks 11:00-11:15 and 13:00-13:30), remote. The primary taught tool is **GitHub Copilot** (in VS Code, plus Copilot CLI); bonus materials in `course-materials/` also cover Claude Code, OpenAI Codex CLI and other agents for later use.
 
 `app/` contains the existing exercise solution **`TodoApp`**: a .NET 10 + Angular 22 + SQLite Clean Architecture application (generated from `jasontaylordev/CleanArchitecture`, MIT, template 11.0.0; solution `app/TodoApp.slnx`) with its `app/AGENTS.md` intentionally removed so participants practise preparing an undocumented repository for agents. Do not pre-create `app/AGENTS.md` unless the user asks for it during an exercise.
 
-Building and running `app/` is optional (all workshop exercises also work with only VS Code + Copilot Chat). Optional build and test commands:
+Participants have the .NET 10 SDK and Node.js LTS, so exercises build and test the solution. Build and test commands:
 - `dotnet build app/TodoApp.slnx`
 - `dotnet test app/tests/Application.UnitTests`
 - `cd app/src/Web/ClientApp && npm ci && npm run build` (on Windows PowerShell 5.1 run `Set-Location app/src/Web/ClientApp`, `npm ci`, and `npm run build` as separate commands)
 
-Chat in Polish unless the user asks for another language. Repository documentation uses English unless another project language is agreed. The trainer chooses the teaching language separately.
+Chat in English unless the user asks for another language. Repository documentation uses English unless another project language is agreed. The trainer chooses the teaching language separately.
 
 **Course chat publication exception:** when the trainer publishes reviewed meeting chat archives or summaries (for example Zoom chats in `course-materials/zoom-summary-chat-history/`), they are authorized. They are prepared with the trainer's `zoom-notes` privacy workflow: private messages are excluded and only cleared text and images enter Git. Participant abbreviations are pseudonymisation, not anonymity. This exception covers only those archives; it does not authorize publishing other participant data, and application code, tests and exercises stay synthetic-only.
 
@@ -85,7 +85,7 @@ Use **the Playwright CLI** to drive the real running app like a human tester:
 1. Start the app with its verified project command and open it in the browser. Record successful startup separately from compilation and test execution.
 2. Take a screenshot of every screen you touched.
 3. Exercise the real flow end-to-end by hand: fill the form, upload the image, submit, follow the navigation to the chat, send a message — whatever the changed scope covers.
-4. Verify the flow actually works: correct navigation, correct data displayed, no console errors, Polish UI text.
+4. Verify the flow actually works: correct navigation, correct data displayed, no console errors, UI text in the application's language.
 5. **Compare your screenshots against the brand reference** (`assets/homepage.png` + `docs/design-guidelines.md` tokens): colors, typography, spacing, button styles and logo placement must match the application's agreed brand reference.
 6. Report what you validated (steps + screenshots) in your task summary. If anything looks or behaves wrong, fix it before committing.
 

@@ -1,12 +1,12 @@
 ---
-course: Zaawansowana praca z GitHub Copilot
+course: Advanced Work with GitHub Copilot
 organizer: Coders Lab
 organizer_logo: assets/brand/course-organizer.svg
 logo_surface: light
 trainer: Łukasz Matuszewski
-hub: https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/
+hub: https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/
 language: en
-tools: [Claude Code, OpenAI Codex CLI, GitHub Copilot]
+tools: [GitHub Copilot, Claude Code, OpenAI Codex CLI]
 ---
 
 # Course materials guide
@@ -23,12 +23,12 @@ A map of the materials, for you and for the `course-coach` skill. Ask an agent i
 | I want to | Open |
 |---|---|
 | see what was added after each day | [README, UPDATES section](../README.md) |
-| browse the slides, prompts, exercises, checklists and glossary | [course materials](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/) |
+| browse the slides, prompts, exercises, checklists and glossary | [course materials](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/) |
 | find concepts, tools, research and people to follow | [Course INDEX](Course%20INDEX%20-%20AI%20in%20Programming.md) |
-| decide where to put a rule, procedure or secret | [harness checklist with a decision table](references/harness-checklist.md) and the [online checklists](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/checklisty.html#harness) |
+| decide where to put a rule, procedure or secret | [harness checklist with a decision table](references/harness-checklist.md) and the [online checklists](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/checklists.html#harness) |
 | introduce agents in a new or existing project | [greenfield](references/greenfield-checklist.md), [brownfield](references/brownfield-checklist.md) |
 | see the whole process from idea to a verified change | [process map](references/master-process.md) |
-| find the answer to a question from the course | [questions and answers](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/pytania.html) |
+| find the answer to a question from the course | [questions and answers](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/questions.html) |
 
 ## Course days
 

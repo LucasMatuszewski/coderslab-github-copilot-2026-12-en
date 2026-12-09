@@ -6,7 +6,7 @@ import tempfile
 import textwrap
 import unittest
 
-WORKFLOW = Path(__file__).with_name('pr-agent-azure-review.yml')
+WORKFLOW = Path(__file__).with_name('pr-agent-openrouter-review.yml')
 
 
 def workflow_script(step_id, workflow=WORKFLOW):
@@ -35,15 +35,22 @@ class SecretGateContracts(unittest.TestCase):
 
     def test_active_and_copy_match_and_every_later_step_is_gated(self):
         import yaml
-        active = WORKFLOW.parents[3] / '.github/workflows/pr-agent-azure-review.yml'
+        active = WORKFLOW.parents[3] / '.github/workflows/pr-agent-openrouter-review.yml'
         self.assertEqual(active.read_text(), WORKFLOW.read_text())
         steps = yaml.safe_load(WORKFLOW.read_text())['jobs']['review']['steps']
         self.assertEqual(steps[0]['id'], 'secret')
         for step in steps[1:]:
             self.assertIn("steps.secret.outputs.configured == 'true'", step['if'])
 
+    def test_openrouter_endpoint_and_gpt_6_luna_are_the_defaults(self):
+        import yaml
+        env = yaml.safe_load(WORKFLOW.read_text())['env']
+        self.assertEqual(env['OPENAI__API_BASE'], 'https://openrouter.ai/api/v1')
+        self.assertIn("'openai/gpt-6-luna'", env['CONFIG__MODEL'])
+        self.assertNotIn('azure', WORKFLOW.read_text().lower())
 
-class AzurePreflightContracts(unittest.TestCase):
+
+class OpenRouterPreflightContracts(unittest.TestCase):
     def run_preflight(self, overrides=None, metadata='open\ttraining/demo\tfalse'):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -52,8 +59,8 @@ class AzurePreflightContracts(unittest.TestCase):
             gh.chmod(0o700)
             env = {'PATH': str(root) + ':' + os.defpath,
                    'OPENAI__KEY': 'synthetic-never-log-this-key',
-                   'OPENAI__API_BASE': 'https://training.openai.azure.com',
-                   'OPENAI__DEPLOYMENT_ID': 'training-luna', 'CONFIG__MODEL': 'gpt-6-luna',
+                   'OPENAI__API_BASE': 'https://openrouter.ai/api/v1',
+                   'CONFIG__MODEL': 'openai/openai/gpt-6-luna',
                    'CONFIG__MAX_MODEL_TOKENS': '250000',
                    'PR_NUMBER': '7', 'GITHUB_REPOSITORY': 'training/demo',
                    'GITHUB_OUTPUT': str(root / 'output'), 'FAKE_METADATA': metadata,
@@ -67,18 +74,17 @@ class AzurePreflightContracts(unittest.TestCase):
             self.assertNotIn('synthetic-never-log-this-key', result.stdout + result.stderr + output)
             return result, called, output
 
-    def test_missing_credentials_and_variables_fail_before_any_api_request(self):
-        for name in ('OPENAI__KEY', 'OPENAI__API_BASE', 'OPENAI__DEPLOYMENT_ID', 'CONFIG__MODEL'):
-            with self.subTest(name=name):
-                result, called, output = self.run_preflight({name: ''})
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn('::error::Set Actions', result.stderr)
-                self.assertFalse(called)
-                self.assertEqual(output, '')
+    def test_missing_key_fails_before_any_api_request(self):
+        result, called, output = self.run_preflight({'OPENAI__KEY': ''})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('::error::Set Actions secret', result.stderr)
+        self.assertFalse(called)
+        self.assertEqual(output, '')
 
-    def test_invalid_endpoint_and_pr_number_fail_before_any_api_request(self):
-        for overrides in ({'OPENAI__API_BASE': 'https://training.openai.azure.com/openai/v1'},
-                          {'OPENAI__API_BASE': 'https://attacker.invalid'},
+    def test_invalid_model_and_pr_number_fail_before_any_api_request(self):
+        for overrides in ({'CONFIG__MODEL': ''},
+                          {'CONFIG__MODEL': 'openai/gpt-6-luna; echo injected'},
+                          {'CONFIG__MODEL': 'gpt-6-luna'},
                           {'PR_NUMBER': '7; echo injected'}):
             with self.subTest(overrides=overrides):
                 result, called, _ = self.run_preflight(overrides)

@@ -24,7 +24,7 @@ Use the platform you work on. If you cannot add pipelines or secrets there (in m
 
 | Your platform | File | Run by the course on a live system? |
 |---|---|---|
-| GitHub (recommended fallback) | [github-actions.yml](github-actions.yml) | Same structure as the live-tested [Azure variant](../github-actions/README.md); this OpenAI-compatible variant was not run on GitHub |
+| GitHub (recommended fallback) | [github-actions.yml](github-actions.yml) | Same structure as the [OpenRouter workflow](../github-actions/README.md), which is active in the course repository |
 | GitLab.com / Self-Managed | [gitlab-ci.yml](gitlab-ci.yml) | **Yes**, self-managed GitLab 19.5.3 with a Docker runner, 30.10.2026 (see [Tested on GitLab](#tested-on-gitlab-setup-and-an-example-review)) |
 | Bitbucket Cloud | [bitbucket-pipelines.yml](bitbucket-pipelines.yml) | No |
 | Azure DevOps (Azure Repos Git) | [azure-pipelines.yml](azure-pipelines.yml) | No |
@@ -55,7 +55,7 @@ The endpoint is a variable, so the same pipeline works with another provider:
 | Azure OpenAI (v1 API) | `https://YOUR-RESOURCE.openai.azure.com/openai/v1` | your **deployment name** |
 | Any other OpenAI-compatible gateway | its `/v1` base URL | its model ID |
 
-Only the OpenRouter row was run by the course. For Azure with the native deployment configuration (resource root URL, separate deployment and API version), use the live-tested [Azure workflow](../github-actions/README.md) instead.
+Only the OpenRouter row was run by the course. On GitHub, the ready [OpenRouter workflow](../github-actions/README.md) needs only one repository secret with your OpenRouter key.
 
 How the variables reach PR-Agent: the key becomes `OPENAI__KEY`, the base URL becomes `OPENAI__API_BASE`, and the model becomes `CONFIG__MODEL=openai/<REVIEW_MODEL>`. The `openai/` prefix tells PR-Agent to use its OpenAI-compatible client; with OpenRouter the full value is therefore `openai/openai/gpt-6-luna`, which is correct.
 

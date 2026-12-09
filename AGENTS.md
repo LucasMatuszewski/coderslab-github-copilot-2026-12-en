@@ -20,6 +20,10 @@ Chat in English unless the user asks for another language. Repository documentat
 - `docs/PRD.md` - product requirements and acceptance criteria (if created during an exercise or post-course work)
 - `docs/ADR/` - Architecture Decision Records (if created; template ADRs also live in `app/docs/decisions/`)
 - `docs/design-guidelines.md` - design system and tokens (if created)
+- `docs/repo-maps/todoapp-src.rust.md` - Native Rust RepoMap for `app/src` (233/233 captured definitions, 6,018 raw est. tokens). Use first for architecture, system design, entry points, module ownership, and symbol lookup; contains declarations/signatures only, not implementation bodies.
+- `docs/repomix/todoapp-src.structural-no-comments.xml` - Repomix 1.18.1 pack for `app/src` (135 files, 30,032 `o200k_base` tokens) using **lossy structural compression without comments** (`compress: true`, `removeComments: true`). Useful for a compact structural overview, but omits method bodies and comments — read original source files (or generate a full-code pack) before making behavior claims or edits.
+- `docs/code-graphs/todoapp-src.graph.html` - Interactive Graphify (`0.9.91`, code-only) graph visualization of `app/src` (830 nodes, 1,350 edges, 58 communities; working `graph.json` in `docs/code-graphs/artifacts/graphify-out/`). Use for exploring cross-file relationships and hubs; verify callers and runtime wiring in original source.
+- Working artifacts for the generated snapshots live in each folder's Git-ignored `artifacts/` directory; refresh snapshots after relevant source changes.
 
 ---
 
@@ -30,7 +34,7 @@ app/                 Existing TodoApp exercise solution (.NET 10, Angular 22, SQ
 assets/              Design tokens, logo, favicon
   example-images/    Real device photos: upload fixtures for E2E tests and manual QA
   legal-docs/        Returns policy and warranty claim process: context for the app's LLM prompts
-docs/                PRD, ADR, design system
+docs/                PRD, ADR, design system, and generated codebase snapshots (repo-maps/, repomix/, code-graphs/; working artifacts/ are Git-ignored)
 course-materials/    Notes, scripts, examples, research
 ```
 

@@ -1,35 +1,35 @@
-# Zaawansowana praca z GitHub Copilot (Coders Lab)
+# Advanced Work with GitHub Copilot (Coders Lab)
 
-**Materiały szkoleniowe: [devpowers.com/szkolenia/coderslab/github-copilot-2026-12](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/)**
+**Course materials: [devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/)**
 
-- [Zakres i wszystkie materiały](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/index.html#prezentacje)
-- [Prezentacje](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/index.html#prezentacje)
-- [Biblioteka promptów](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/prompty.html) · [Ćwiczenia](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/cwiczenia.html) · [Checklisty](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/checklisty.html) · [Słownik AI](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/slownik-ai.html)
-- [Wyniki ankiety przed szkoleniem](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/raport-przed.html) · [Odpowiedzi na pytania ze szkolenia](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12/pytania.html)
+- [Scope and all materials](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/index.html#decks)
+- [Slide decks](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/index.html#decks)
+- [Prompt library](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/prompts.html) · [Exercises](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/exercises.html) · [Checklists](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/checklists.html) · [AI glossary](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/ai-glossary.html)
+- [Answers to questions from the workshop](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/questions.html)
 
-To repozytorium dla uczestników warsztatu "Zaawansowana praca z GitHub Copilot" (Coders Lab) - 7 grudnia 2026, online, 13:00-17:00 (Europe/Warsaw), z przerwą 15:00-15:15.
+This is the participant repository for the "Advanced Work with GitHub Copilot" workshop (Coders Lab): Wednesday, 9 December 2026, online, 09:00-17:00 (Europe/Warsaw), with a break at 11:00-11:15 and lunch at 13:00-13:30.
 
-Głównym narzędziem warsztatu jest **GitHub Copilot w VS Code** (Copilot CLI jest opcjonalny). Wszystkie ćwiczenia wykonasz w samym VS Code z Copilot Chat - budowanie i uruchamianie aplikacji nie jest wymagane.
+The main tool is **GitHub Copilot in VS Code**, plus **Copilot CLI**. You work on one exercise application all day, from preparing the repository for agents to a reviewed pull request.
 
-Co znajdziesz w tym repozytorium:
+What you will find here:
 
-- `app/` - gotowa aplikacja ćwiczebna `TodoApp` w architekturze Clean Architecture (.NET 10, Angular 22, SQLite), celowo pozbawiona pliku `app/AGENTS.md`, aby przećwiczyć przygotowanie nieudokumentowanego repozytorium do pracy z agentami.
-- `course-materials/` - biblioteka materiałów dodatkowych do wykorzystania po szkoleniu, obejmująca m.in. Claude Code, OpenAI Codex CLI i inne narzędzia agentowe, przykłady konfiguracji, hooków, CI/CD oraz gotowe prompty.
+- `app/` - the exercise application `TodoApp`, a Clean Architecture solution (.NET 10, Angular 22, SQLite). It deliberately has no `app/AGENTS.md`, so you can practise preparing an undocumented repository for agents, as in many real team repositories.
+- `course-materials/` - an extra library for after the workshop: Copilot, Claude Code, OpenAI Codex CLI and other agent tools, configuration examples, hooks, CI/CD and ready-made prompts.
 
-Po szkoleniu możesz też przećwiczyć pełny proces budowania nowej aplikacji od zera (PRD -> ADR -> plan -> implementacja), korzystając z gotowych zasobów w `assets/` i promptów w `course-materials/`.
+After the workshop you can also practise building a new application from scratch (PRD -> ADR -> plan -> implementation) with the resources in `assets/` and the prompts in `course-materials/`.
 
-## Aplikacja ćwiczebna (`app/`)
+## Exercise application (`app/`)
 
-Rozwiązanie `app/TodoApp.slnx` składa się z następujących warstw:
+The `app/TodoApp.slnx` solution has these layers:
 
-- `app/src/Domain/` - encje, typy wartości, wyjątki i reguły domenowe.
-- `app/src/Application/` - przypadki użycia (komendy, zapytania, walidacja, interfejsy).
-- `app/src/Infrastructure/` - dostęp do danych (EF Core + SQLite) i tożsamość.
-- `app/src/Web/` - API ASP.NET Core oraz aplikacja kliencka Angular 22 w `app/src/Web/ClientApp/`.
-- `app/src/AppHost/`, `app/src/ServiceDefaults/`, `app/src/Shared/` - uruchomienie przez .NET Aspire, wspólna konfiguracja i elementy współdzielone.
-- `app/tests/` - testy jednostkowe (`Domain.UnitTests`, `Application.UnitTests`), integracyjne, funkcjonalne i akceptacyjne.
+- `app/src/Domain/` - entities, value objects, exceptions and domain rules.
+- `app/src/Application/` - use cases (commands, queries, validation, interfaces).
+- `app/src/Infrastructure/` - data access (EF Core + SQLite) and identity.
+- `app/src/Web/` - the ASP.NET Core API and the Angular 22 client in `app/src/Web/ClientApp/`.
+- `app/src/AppHost/`, `app/src/ServiceDefaults/`, `app/src/Shared/` - .NET Aspire hosting, shared configuration and shared code.
+- `app/tests/` - unit tests (`Domain.UnitTests`, `Application.UnitTests`), integration, functional and acceptance tests.
 
-Budowanie i uruchamianie aplikacji jest opcjonalne. Jeśli masz lokalnie .NET 10 SDK oraz Node.js i chcesz dodatkowo zweryfikować kod lokalnie, użyj poniższych komend (po jednej na raz):
+You need the .NET 10 SDK (`dotnet --list-sdks` should list a 10.x version) and Node.js LTS. Check the build once before the workshop, one command at a time:
 
 ```powershell
 dotnet build app/TodoApp.slnx
@@ -39,7 +39,7 @@ dotnet build app/TodoApp.slnx
 dotnet test app/tests/Application.UnitTests
 ```
 
-Dla klienta Angular (w PowerShell 5.1 nie działa `&&`, więc wpisuj komendy osobno; w Bash lub PowerShell 7 możesz połączyć je przez `&&`):
+For the Angular client (Windows PowerShell 5.1 does not support `&&`, so run the commands one by one; in Bash or PowerShell 7 you can chain them with `&&`):
 
 ```powershell
 Set-Location app/src/Web/ClientApp
@@ -53,16 +53,16 @@ npm ci
 npm run build
 ```
 
-## Pierwsze kroki (Windows / VS Code)
+## Getting started (Windows / VS Code)
 
-Sklonuj repozytorium lokalnie (jeśli chcesz wypchnąć własne zmiany na GitHuba, możesz najpierw utworzyć [własnego forka na GitHubie](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12/fork) i użyć jego adresu HTTPS). Otwórz PowerShell w katalogu, w którym chcesz trzymać projekt, i uruchom polecenia po kolei:
+Clone the repository. To push your own changes and try the Copilot cloud agent, first create [your own fork on GitHub](https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en/fork) and clone its HTTPS address instead. Open PowerShell in the folder where you keep projects and run the commands in order:
 
 ```powershell
-git clone https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12.git
+git clone https://github.com/LucasMatuszewski/coderslab-github-copilot-2026-12-en.git
 ```
 
 ```powershell
-Set-Location coderslab-github-copilot-2026-12
+Set-Location coderslab-github-copilot-2026-12-en
 ```
 
 ```powershell
@@ -73,31 +73,31 @@ git switch -c feat/my-workshop
 code app
 ```
 
-Każde polecenie znajduje się w osobnym bloku, ponieważ Windows PowerShell 5.1 nie obsługuje operatora `&&`, a długie wklejane polecenia łatwo uszkodzić. Na ćwiczeniach otwieraj w VS Code sam folder `app/` (`code app` albo **File > Open Folder**) i potwierdź zaufanie do folderu: wtedy `app/` jest dla Copilota osobnym repozytorium bez instrukcji dla agentów, tak jak wiele repozytoriów w Twoim zespole. Jeśli korzystasz opcjonalnie z Copilot CLI, uruchamiaj go z folderu `app/`. Zanim przekażesz agentowi jakiekolwiek dane lub klucze, przeczytaj sekcję [Zasady bezpieczeństwa i granice](#zasady-bezpieczeństwa-i-granice).
+Each command has its own block because Windows PowerShell 5.1 does not support `&&`, and long pasted commands break easily. For the exercises, open only the `app/` folder in VS Code (`code app` or **File > Open Folder**) and trust the folder: Copilot then treats `app/` as a separate repository with no agent instructions, like many repositories in your team. Run Copilot CLI from the `app/` folder too. Before you give an agent any data or keys, read [Safety rules and limits](#safety-rules-and-limits).
 
-## Biblioteka materiałów dodatkowych
+## Extra materials library
 
-Katalog `course-materials/` zawiera obszerną bibliotekę pełnych promptów, danych syntetycznych, checklist, przykładowych konfiguracji oraz materiałów o innych narzędziach agentowych (w tym **Claude Code** i **OpenAI Codex CLI**). To baza do lektury i wdrożeń po szkoleniu, a nie lista narzędzi wymaganych na warsztacie. [Pełne historyczne prompty](course-materials/Prompt%20examples/) są zachowane bez skrótów - starsze informacje o produktach, licencjach i komendach warto zweryfikować przed użyciem. Podczas pracy nad aplikacją w `app/` agent nie powinien samodzielnie przeglądać `course-materials/`: znajdujące się tam pliki PRD, ADR i instrukcje to przykłady, a nie wymagania tego projektu. Otwieraj konkretny plik tylko wtedy, gdy sam o to poprosisz.
+The `course-materials/` folder holds a large library of full prompts, synthetic data, checklists, example configurations and materials about other agent tools (including **Claude Code** and **OpenAI Codex CLI**). It is for reading and rollout after the workshop, not a list of tools required today. [The full historical prompts](course-materials/Prompt%20examples/) are kept unabridged: check older facts about products, licences and commands before you use them. While you work on `app/`, the agent should not browse `course-materials/` on its own: the PRD, ADR and instruction files there are examples, not requirements for this project. Open a specific file only when you ask for it.
 
-Biblioteka zawiera również **archiwalne materiały z wcześniejszych szkoleń (m.in. Claude Code i Codex)**: [notatki](course-materials/Course%20INDEX%20-%20AI%20in%20Programming.md), [quiz](course-materials/quizzes/day-1-anonymous-ai-basics-quiz.md), [przykłady konfiguracji](course-materials/agent-configs/claude/) oraz [słownik PDF](course-materials/AI%20dla%20Programist%C3%B3w%20-%20S%C5%82ownik%20przed%20szkoleniem.pdf). Traktuj je jako źródła do ponownego użycia po warsztacie, **nie jako bieżącą konfigurację tego szkolenia**. Przed uruchomieniem sprawdź i dostosuj przykładowe ustawienia oraz skrypty.
+The library also contains **archived materials from earlier courses (including Claude Code and Codex)**: [notes](course-materials/Course%20INDEX%20-%20AI%20in%20Programming.md), [a quiz](course-materials/quizzes/day-1-anonymous-ai-basics-quiz.md), [configuration examples](course-materials/agent-configs/claude/) and [a PDF glossary (Polish)](course-materials/AI%20dla%20Programist%C3%B3w%20-%20S%C5%82ownik%20przed%20szkoleniem.pdf). Treat them as sources to reuse after the workshop, **not as the current configuration of this course**. Check and adapt example settings and scripts before you run them.
 
-Mapę całej biblioteki znajdziesz w [przewodniku po materiałach](course-materials/COURSE-GUIDE.md). Opcjonalny skill `course-coach` (po instalacji poleceniem `npx --yes skills@latest experimental_install`, jeśli środowisko pozwala na `npx`) wyjaśnia pojęcia, wskazuje materiały, buduje plan nauki po szkoleniu oraz tworzy fiszki i quizy - poproś agenta: "Użyj course-coach: ...".
+The [materials guide](course-materials/COURSE-GUIDE.md) maps the whole library. The optional `course-coach` skill (install it with `npx --yes skills@latest experimental_install` if your environment allows `npx`) explains concepts, points you to materials, builds a post-course learning plan and makes flashcards and quizzes. Ask the agent: "Use course-coach: ...".
 
-Wybierz materiał pod zadanie:
+Pick the material for your task:
 
-- **Prompty i planowanie (m.in. opcjonalne ćwiczenie od zera po szkoleniu):** [PRD](course-materials/Prompt%20examples/PRD-electronics-returns-complains-app.md), [ADR](course-materials/Prompt%20examples/ADR-generation-typescript-vercel-ai-sdk.md), [plan implementacji](course-materials/Prompt%20examples/Plan-SubAgents-matrix-dependency-map.md), [propozycja skilla do planowania](https://github.com/EdukeyTeam/agent-toolbox/pull/28) (otwarty PR).
-- **Konfiguracje agentów:** [ustawienia, uprawnienia, profile i skróty Bash/PowerShell](course-materials/agent-configs/).
-- **Codex na Windows (materiał dodatkowy):** [konfiguracja i smoke test](course-materials/agent-configs/codex/WINDOWS-QUICKSTART.md), [sandbox i znane ograniczenia](course-materials/Research/codex-sandbox-facts-and-limitations-2026-11-06.md).
-- **Hooki i zatwierdzanie operacji:** [ochrona plików i przykłady hooków](course-materials/hooks-example/), [Context7](course-materials/hooks-example/context7/), [uprawnienia a hooki](course-materials/hooks-example/context7/permissions-vs-hooks.md).
-- **CI/CD i code review:** [przegląd przykładów](course-materials/cicd-headless/), [przegląd kodu agentem w różnych systemach CI](course-materials/cicd-headless/agent-review/), [PR-Agent i Qodo](course-materials/cicd-headless/PR-Agent-Qodo/), [Codex i Bitbucket](course-materials/cicd-headless/codex-bitbucket/).
-- **Ćwiczenia i lektury dodatkowe:** [dane syntetyczne](course-materials/exercise-data/), [workflow agentowe i oszczędzanie tokenów](course-materials/Research/agent-workflows-and-token-budget-2026-10-24.md).
+- **Prompts and planning (including the optional build-from-scratch exercise after the course):** [PRD](course-materials/Prompt%20examples/PRD-electronics-returns-complains-app.md), [ADR](course-materials/Prompt%20examples/ADR-generation-typescript-vercel-ai-sdk.md), [implementation plan](course-materials/Prompt%20examples/Plan-SubAgents-matrix-dependency-map.md), [a proposed planning skill](https://github.com/EdukeyTeam/agent-toolbox/pull/28) (open PR).
+- **Agent configurations:** [settings, permissions, profiles and Bash/PowerShell shortcuts](course-materials/agent-configs/).
+- **Codex on Windows (extra):** [setup and smoke test](course-materials/agent-configs/codex/WINDOWS-QUICKSTART.md), [sandbox and known limits](course-materials/Research/codex-sandbox-facts-and-limitations-2026-11-06.md).
+- **Hooks and approvals:** [file protection and hook examples](course-materials/hooks-example/), [Context7](course-materials/hooks-example/context7/), [permissions vs hooks](course-materials/hooks-example/context7/permissions-vs-hooks.md).
+- **CI/CD and code review:** [overview of examples](course-materials/cicd-headless/), [agent code review in different CI systems](course-materials/cicd-headless/agent-review/), [PR-Agent and Qodo](course-materials/cicd-headless/PR-Agent-Qodo/), [Codex and Bitbucket](course-materials/cicd-headless/codex-bitbucket/).
+- **Extra exercises and reading:** [synthetic data](course-materials/exercise-data/), [agent workflows and saving tokens](course-materials/Research/agent-workflows-and-token-budget-2026-10-24.md).
 
-Wszystkie przykłady są opcjonalne: samo sklonowanie repozytorium nie instaluje żadnych hooków ani profili. Zanim cokolwiek uruchomisz, sprawdź instrukcję danego materiału, wersję narzędzia oraz politykę swojej organizacji.
+All examples are optional: cloning the repository installs no hooks or profiles. Before you run anything, read the material's instructions and check the tool version and your organization's policy.
 
-## Zasady bezpieczeństwa i granice
+## Safety rules and limits
 
-Używaj wyłącznie danych syntetycznych. Nie wklejaj ani nie dodawaj do repozytorium sekretów, kluczy API, prywatnych zgłoszeń, danych klientów, danych osobowych ani firmowego kodu produkcyjnego. Zanim przekażesz kontekst agentowi, sprawdź politykę swojej organizacji i zakres dostępu. Przeglądaj każdy diff, wynik testów i uprawnienia proponowanych narzędzi. Nigdy nie osłabiaj ani nie usuwaj testów, aby ukryć niedokończone lub błędne działanie.
+Use synthetic data only. Do not paste or commit secrets, API keys, private tickets, customer data, personal data or company production code. Before you give an agent context, check your organization's policy and the access scope. Review every diff, test result and the permissions of proposed tools. Never weaken or delete tests to hide unfinished or broken behaviour.
 
-Dostępność agentów w chmurze, serwerów MCP, narzędzi CLI oraz puli AI Credits zależy od planu i polityk organizacji. Agent w IDE i agent w chmurze to oddzielne środowiska. Funkcje w edytorze mogą różnić się od CLI oraz innych IDE. Komendy i ustawienia narzędzi zmieniają się szybko, dlatego weryfikuj je w aktualnej dokumentacji dostawcy.
+Availability of cloud agents, MCP servers, CLI tools and the AI Credits pool depends on your plan and organization policies. The agent in the IDE and the agent in the cloud are separate environments. Features in the editor can differ from the CLI and other IDEs. Tool commands and settings change fast, so check them against the vendor's current documentation.
 
-Prowadzący: Łukasz Matuszewski · [LinkedIn](https://www.linkedin.com/in/lukaszmatuszewski/) · [X](https://x.com/mrLumatic)
+Trainer: Łukasz Matuszewski · [LinkedIn](https://www.linkedin.com/in/lukaszmatuszewski/) · [X](https://x.com/mrLumatic)

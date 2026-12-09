@@ -33,10 +33,12 @@ class SecretGateContracts(unittest.TestCase):
                 if not key:
                     self.assertIn('skipped: secret not configured', result.stdout)
 
-    def test_active_and_copy_match_and_every_later_step_is_gated(self):
+    def test_active_copy_if_present_matches_and_every_later_step_is_gated(self):
         import yaml
+        # Optional workflow: activated only where the client runs models in Azure.
         active = WORKFLOW.parents[3] / '.github/workflows/pr-agent-azure-ai-foundry-review.yml'
-        self.assertEqual(active.read_text(), WORKFLOW.read_text())
+        if active.exists():
+            self.assertEqual(active.read_text(), WORKFLOW.read_text())
         steps = yaml.safe_load(WORKFLOW.read_text())['jobs']['review']['steps']
         self.assertEqual(steps[0]['id'], 'secret')
         for step in steps[1:]:

@@ -11,7 +11,7 @@
 
 - [Context rot (animation)](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_01b_How_LLMs_Work.html#11): how quality drops as the context grows, with current results for GPT-5.6 Sol, Claude Opus 5 and Gemini 3.7 Flash, and why rewinding beats correcting.
 - [1M tokens: a bigger window, thinner attention](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_01b_How_LLMs_Work.html#12) and [7 rules for working with an agent](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_01b_How_LLMs_Work.html#14).
-- [Top quality or a local model?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_02_AI_Basics.html#12): corrected hardware claims and measured M5 Max numbers for Qwen4-35B-A3B.
+- [Local models (optional deck)](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/Deck_02b_Local_Models.html): what fits in memory, hardware and speed with measured M5 Max numbers, 4-bit vs 8-bit quality, and many agents at once.
 - New answer: [How much does a model miss in a long context?](https://devpowers.com/szkolenia/coderslab/github-copilot-2026-12-en/questions.html#long-context)
 
 ## During the workshop (9 December 2026)

@@ -1,5 +1,12 @@
 # UPDATES !!!
 
+## After the workshop (10 December 2026)
+
+**Transcript and summary of the 9.12 session:**
+
+- [Session summary](course-materials/session-notes/2026-12-09-session-EN/session-summary-2026-12-09.md) - what we covered, what we built, your questions, corrections and self-study exercises.
+- [Session transcript](course-materials/session-notes/2026-12-09-session-EN/session-transcript-2026-12-09.md) - full transcript with Polish clock times, participant names removed.
+
 ## During the workshop (9 December 2026)
 
 **Work from the workshop:**

@@ -1,0 +1,147 @@
+{
+  "colors": {
+    "brand": {
+      "primary": "#FABA20",
+      "primaryBanner": "#F7B52F",
+      "logoYellow": "#FCB832",
+      "accent": "#69CCEA",
+      "dark": "#2A3030",
+      "error": "#FF0000",
+      "success": "#2EB8AC"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "light": "#F3F3F3",
+      "header": "rgba(42, 48, 48, 0.98)",
+      "dark": "#2A3030",
+      "overlay": "rgba(42, 48, 48, 0.98)"
+    },
+    "border": {
+      "default": "#D7D7D7",
+      "subtle": "#CCCCCC"
+    },
+    "text": {
+      "primary": "#2A3030",
+      "secondary": "#4D4D4F",
+      "muted": "#606060",
+      "subtle": "#808080",
+      "onDark": "#FFFFFF",
+      "onPrimary": "#2A3030"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "\"Open Sans\", sans-serif",
+      "heading": "Ubuntu, sans-serif"
+    },
+    "fontWeights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "fontSize": {
+      "sm": "14px",
+      "base": "16px",
+      "md": "18px",
+      "lg": "24px",
+      "xl": "28px",
+      "2xl": "36px"
+    },
+    "lineHeight": {
+      "tight": "1.1",
+      "base": "1.4",
+      "relaxed": "1.6"
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "7": "28px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "sm": "5px",
+    "md": "10px",
+    "lg": "15px",
+    "input": "25px",
+    "pill": "40px",
+    "full": "50px",
+    "circle": "50%"
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "backgroundColor": "#FABA20",
+        "color": "#2A3030",
+        "border": "2px solid #FABA20",
+        "padding": "12px 30px",
+        "borderRadius": "40px",
+        "fontSize": "18px",
+        "fontWeight": 600
+      },
+      "dark": {
+        "backgroundColor": "#2A3030",
+        "color": "#FFFFFF",
+        "border": "2px solid transparent",
+        "padding": "12px 40px",
+        "borderRadius": "40px",
+        "fontSize": "18px",
+        "fontWeight": 600
+      },
+      "outlineOnDark": {
+        "backgroundColor": "transparent",
+        "color": "#FFFFFF",
+        "border": "1px solid #FFFFFF",
+        "padding": "0px 20px",
+        "borderRadius": "40px",
+        "fontSize": "14px",
+        "fontWeight": 400
+      },
+      "submit": {
+        "backgroundColor": "#FABA20",
+        "color": "#FFFFFF",
+        "border": "2px solid #FABA20",
+        "padding": "0px 28px",
+        "borderRadius": "50px",
+        "fontSize": "30px",
+        "fontWeight": 500
+      }
+    },
+    "header": {
+      "backgroundColor": "rgba(42, 48, 48, 0.98)",
+      "color": "#FFFFFF",
+      "padding": "0px",
+      "fontFamily": "Ubuntu, sans-serif",
+      "fontSize": "14px"
+    },
+    "nav": {
+      "color": "#FFFFFF",
+      "fontFamily": "Ubuntu, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": 400,
+      "padding": "0px 0px 0px 50px"
+    },
+    "input": {
+      "backgroundColor": "#FFFFFF",
+      "color": "#4D4D4F",
+      "border": "1px solid #D7D7D7",
+      "borderRadius": "25px",
+      "padding": "12px 12px 12px 24px",
+      "fontSize": "14px",
+      "height": "37px"
+    },
+    "card": {
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": "10px",
+      "border": "1px solid #F3F3F3"
+    }
+  }
+}

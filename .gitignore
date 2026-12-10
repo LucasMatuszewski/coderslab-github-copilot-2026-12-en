@@ -35,3 +35,8 @@ playwright/.cache/
 **/target/
 *.class
 /.idea
+
+# Generated codebase-snapshot working artifacts (keep primary reports tracked)
+/docs/repo-maps/artifacts/
+/docs/repomix/artifacts/
+/docs/code-graphs/artifacts/

@@ -1,0 +1,2705 @@
+<repomix><file_summary>This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where comments have been removed, content has been formatted for parsing in xml style, content has been compressed (code blocks are separated by ⋮---- delimiter).<purpose>This file contains a packed representation of a subset of the repository&apos;s contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.</purpose><file_format>The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Repository files, each consisting of:
+  - File path as an attribute
+  - Full contents of the file</file_format><usage_guidelines>- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.</usage_guidelines><notes>- Some files may have been excluded based on .gitignore rules and Repomix&apos;s configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: app/src/**
+- Files matching these patterns are excluded: docs/repo-maps/**, docs/repomix/**, docs/code-graphs/**, **/node_modules/**, **/bin/**, **/obj/**, **/dist/**, **/.angular/**, **/.env, **/.env.*, **/*.key, **/*.keystore
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Code comments have been removed from supported file types
+- Content has been formatted for parsing in xml style
+- Content has been compressed - code blocks are separated by ⋮---- delimiter
+- Files are sorted by Git change count (files with more changes are at the bottom)</notes></file_summary><directory_structure>app/
+  src/
+    AppHost/
+      Properties/
+        launchSettings.json
+      AppHost.csproj
+      appsettings.Development.json
+      appsettings.json
+      Extensions.cs
+      Program.cs
+    Application/
+      Common/
+        Behaviours/
+          AuthorizationBehaviour.cs
+          LoggingBehaviour.cs
+          PerformanceBehaviour.cs
+          UnhandledExceptionBehaviour.cs
+          ValidationBehaviour.cs
+        Exceptions/
+          ForbiddenAccessException.cs
+          ValidationException.cs
+        Interfaces/
+          IApplicationDbContext.cs
+          IIdentityService.cs
+          IUser.cs
+        Models/
+          LookupDto.cs
+          Result.cs
+        Security/
+          AuthorizeAttribute.cs
+      TodoItems/
+        Commands/
+          CreateTodoItem/
+            CreateTodoItem.cs
+            CreateTodoItemCommandValidator.cs
+          DeleteTodoItem/
+            DeleteTodoItem.cs
+          UpdateTodoItem/
+            UpdateTodoItem.cs
+            UpdateTodoItemCommandValidator.cs
+          UpdateTodoItemDetail/
+            UpdateTodoItemDetail.cs
+        EventHandlers/
+          LogTodoItemCompleted.cs
+      TodoLists/
+        Commands/
+          CreateTodoList/
+            CreateTodoList.cs
+            CreateTodoListCommandValidator.cs
+          DeleteTodoList/
+            DeleteTodoList.cs
+          UpdateTodoList/
+            UpdateTodoList.cs
+            UpdateTodoListCommandValidator.cs
+        Queries/
+          GetTodos/
+            GetTodos.cs
+            TodoItemDto.cs
+            TodoListDto.cs
+            TodosVm.cs
+      WeatherForecasts/
+        Queries/
+          GetWeatherForecasts/
+            GetWeatherForecastsQuery.cs
+            WeatherForecast.cs
+      Application.csproj
+      DependencyInjection.cs
+      GlobalUsings.cs
+    Domain/
+      Common/
+        BaseAuditableEntity.cs
+        BaseEntity.cs
+        BaseEvent.cs
+        ValueObject.cs
+      Constants/
+        Roles.cs
+      Entities/
+        TodoItem.cs
+        TodoList.cs
+      Enums/
+        PriorityLevel.cs
+      Events/
+        TodoItemCompletedEvent.cs
+      Exceptions/
+        UnsupportedColourException.cs
+      ValueObjects/
+        Colour.cs
+      Domain.csproj
+      GlobalUsings.cs
+    Infrastructure/
+      Data/
+        Configurations/
+          TodoItemConfiguration.cs
+          TodoListConfiguration.cs
+        Interceptors/
+          AuditableEntityInterceptor.cs
+          DispatchDomainEventsInterceptor.cs
+        ApplicationDbContext.cs
+        ApplicationDbContextInitialiser.cs
+      Identity/
+        ApplicationUser.cs
+        IdentityResultExtensions.cs
+        IdentityService.cs
+      DependencyInjection.cs
+      GlobalUsings.cs
+      Infrastructure.csproj
+    ServiceDefaults/
+      Extensions.cs
+      ServiceDefaults.csproj
+    Shared/
+      Services.cs
+      Shared.csproj
+    Web/
+      ClientApp/
+        src/
+          api-authorization/
+            login/
+              login.component.html
+              login.component.ts
+            register/
+              register.component.html
+              register.component.ts
+            auth.guard.ts
+            auth.service.ts
+            authorize.interceptor.spec.ts
+            authorize.interceptor.ts
+          app/
+            counter/
+              counter.component.html
+              counter.component.spec.ts
+              counter.component.ts
+            fetch-data/
+              fetch-data.component.html
+              fetch-data.component.ts
+            home/
+              home.component.html
+              home.component.ts
+            nav-menu/
+              nav-menu.component.html
+              nav-menu.component.scss
+              nav-menu.component.ts
+            theme-toggle/
+              theme-toggle.component.html
+              theme-toggle.component.ts
+            todo/
+              todo.component.html
+              todo.component.scss
+              todo.component.ts
+            weather/
+              weather.component.html
+              weather.component.ts
+            app.component.html
+            app.component.ts
+            app.module.ts
+            app.server.module.ts
+            theme.service.ts
+          assets/
+            .gitkeep
+          environments/
+            environment.prod.ts
+            environment.ts
+          favicon.png
+          index.html
+          main.ts
+          polyfills.ts
+          styles.scss
+        .editorconfig
+        .gitignore
+        angular.json
+        nswag.json
+        package.json
+        proxy.conf.js
+        README.md
+        tsconfig.app.json
+        tsconfig.json
+        tsconfig.spec.json
+      Endpoints/
+        TodoItems.cs
+        TodoLists.cs
+        Users.cs
+        WeatherForecasts.cs
+      Infrastructure/
+        ApiExceptionOperationTransformer.cs
+        EndpointRouteBuilderExtensions.cs
+        IdentityApiOperationTransformer.cs
+        IEndpointGroup.cs
+        MethodInfoExtensions.cs
+        ProblemDetailsExceptionHandler.cs
+        WebApplicationExtensions.cs
+      Properties/
+        launchSettings.json
+      Services/
+        CurrentUser.cs
+      wwwroot/
+        favicon.ico
+      appsettings.json
+      DependencyInjection.cs
+      GlobalUsings.cs
+      Program.cs
+      Web.csproj
+      Web.http</directory_structure><files>This section contains the contents of the repository&apos;s files.<file path="app/src/AppHost/Properties/launchSettings.json">{
+  &quot;$schema&quot;: &quot;https://json.schemastore.org/launchsettings.json&quot;,
+  &quot;profiles&quot;: {
+    &quot;https&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: true,
+      &quot;launchBrowser&quot;: true,
+      &quot;applicationUrl&quot;: &quot;https://todoapp.dev.localhost:17224;http://todoapp.dev.localhost:15124&quot;,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;,
+        &quot;DOTNET_ENVIRONMENT&quot;: &quot;Development&quot;,
+        &quot;DOTNET_DASHBOARD_OTLP_ENDPOINT_URL&quot;: &quot;https://localhost:21233&quot;,
+        &quot;DOTNET_RESOURCE_SERVICE_ENDPOINT_URL&quot;: &quot;https://localhost:22254&quot;
+      }
+    },
+    &quot;http&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: true,
+      &quot;launchBrowser&quot;: true,
+      &quot;applicationUrl&quot;: &quot;http://todoapp.dev.localhost:15124&quot;,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPIRE_ALLOW_UNSECURED_TRANSPORT&quot;: &quot;true&quot;,
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;,
+        &quot;DOTNET_ENVIRONMENT&quot;: &quot;Development&quot;,
+        &quot;DOTNET_DASHBOARD_OTLP_ENDPOINT_URL&quot;: &quot;http://localhost:19239&quot;,
+        &quot;DOTNET_RESOURCE_SERVICE_ENDPOINT_URL&quot;: &quot;http://localhost:20088&quot;
+      }
+    },
+    &quot;manifest&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;commandLineArgs&quot;: &quot;--publisher manifest --output-path aspire-manifest.json&quot;,
+      &quot;dotnetRunMessages&quot;: true,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Production&quot;,
+        &quot;DOTNET_ENVIRONMENT&quot;: &quot;Production&quot;
+      }
+    }
+  }
+}</file><file path="app/src/AppHost/AppHost.csproj">&lt;Project Sdk=&quot;Aspire.AppHost.Sdk/13.6.5&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;RootNamespace&gt;TodoApp.AppHost&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.AppHost&lt;/AssemblyName&gt;
+    &lt;AspireUseCliBundle&gt;true&lt;/AspireUseCliBundle&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Aspire.Hosting.Azure.AppContainers&quot; /&gt;
+    &lt;PackageReference Include=&quot;Aspire.Hosting.JavaScript&quot; /&gt;
+    &lt;PackageReference Include=&quot;CommunityToolkit.Aspire.Hosting.SQLite&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Shared\Shared.csproj&quot; IsAspireProjectResource=&quot;false&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\Web\Web.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/AppHost/appsettings.Development.json">{
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;,
+      &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;
+    }
+  }
+}</file><file path="app/src/AppHost/appsettings.json">{
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;,
+      &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;,
+      &quot;Aspire.Hosting.Dcp&quot;: &quot;Warning&quot;
+    }
+  }
+}</file><file path="app/src/AppHost/Extensions.cs">internal static class AspireExtensions
+⋮----
+public static IResourceBuilder&lt;T&gt; WithAspNetCoreEnvironment&lt;T&gt;(this IResourceBuilder&lt;T&gt; builder)
+where T : IResourceWithEnvironment
+⋮----
+builder.WithEnvironment(context =&gt;
+⋮----
+var environment = Environment.GetEnvironmentVariable(&quot;ASPNETCORE_ENVIRONMENT&quot;)</file><file path="app/src/AppHost/Program.cs">var builder = DistributedApplication.CreateBuilder(args);
+⋮----
+builder.AddAzureContainerAppEnvironment(&quot;aca-env&quot;);
+⋮----
+.AddSqlite(Services.Database);
+⋮----
+.WithReference(databaseServer)
+.WaitFor(databaseServer)
+.WithExternalHttpEndpoints()
+.WithAspNetCoreEnvironment()
+.WithUrlForEndpoint(&quot;http&quot;, url =&gt;
+⋮----
+builder.AddJavaScriptApp(Services.WebFrontend, &quot;./../Web/ClientApp&quot;)
+.WithRunScript(&quot;start&quot;)
+.WithReference(web)
+.WaitFor(web)
+.WithHttpEndpoint(env: &quot;PORT&quot;)
+.WithExternalHttpEndpoints();
+⋮----
+builder.Build().Run();</file><file path="app/src/Application/Common/Behaviours/AuthorizationBehaviour.cs">public class AuthorizationBehaviour&lt;TRequest, TResponse&gt; : IPipelineBehavior&lt;TRequest, TResponse&gt;
+where TRequest : notnull
+⋮----
+private readonly IUser _user;
+private readonly IIdentityService _identityService;
+⋮----
+public async Task&lt;TResponse&gt; Handle(TRequest request, RequestHandlerDelegate&lt;TResponse&gt; next, CancellationToken cancellationToken)
+⋮----
+var authorizeAttributes = request.GetType().GetCustomAttributes&lt;AuthorizeAttribute&gt;();
+⋮----
+if (authorizeAttributes.Any())
+⋮----
+throw new UnauthorizedAccessException();
+⋮----
+var authorizeAttributesWithRoles = authorizeAttributes.Where(a =&gt; !string.IsNullOrWhiteSpace(a.Roles));
+⋮----
+if (authorizeAttributesWithRoles.Any())
+⋮----
+foreach (var roles in authorizeAttributesWithRoles.Select(a =&gt; a.Roles.Split(&apos;,&apos;)))
+⋮----
+throw new ForbiddenAccessException();
+⋮----
+var authorizeAttributesWithPolicies = authorizeAttributes.Where(a =&gt; !string.IsNullOrWhiteSpace(a.Policy));
+if (authorizeAttributesWithPolicies.Any())
+⋮----
+foreach (var policy in authorizeAttributesWithPolicies.Select(a =&gt; a.Policy))
+⋮----
+var authorized = await _identityService.AuthorizeAsync(_user.Id, policy);</file><file path="app/src/Application/Common/Behaviours/LoggingBehaviour.cs">public class LoggingBehaviour&lt;TRequest&gt; : IRequestPreProcessor&lt;TRequest&gt;
+where TRequest : notnull
+⋮----
+private readonly ILogger _logger;
+private readonly IUser _user;
+private readonly IIdentityService _identityService;
+⋮----
+public async Task Process(TRequest request, CancellationToken cancellationToken)
+⋮----
+if (!string.IsNullOrEmpty(userId))
+⋮----
+userName = await _identityService.GetUserNameAsync(userId);
+⋮----
+_logger.LogInformation(&quot;TodoApp Request: {Name} {@UserId} {@UserName} {@Request}&quot;,</file><file path="app/src/Application/Common/Behaviours/PerformanceBehaviour.cs">public class PerformanceBehaviour&lt;TRequest, TResponse&gt; : IPipelineBehavior&lt;TRequest, TResponse&gt;
+where TRequest : notnull
+⋮----
+private readonly Stopwatch _timer;
+⋮----
+private readonly IUser _user;
+private readonly IIdentityService _identityService;
+⋮----
+_timer = new Stopwatch();
+⋮----
+public async Task&lt;TResponse&gt; Handle(TRequest request, RequestHandlerDelegate&lt;TResponse&gt; next, CancellationToken cancellationToken)
+⋮----
+_timer.Start();
+⋮----
+_timer.Stop();
+⋮----
+if (!string.IsNullOrEmpty(userId))
+⋮----
+userName = await _identityService.GetUserNameAsync(userId);
+⋮----
+_logger.LogWarning(&quot;TodoApp Long Running Request: {Name} ({ElapsedMilliseconds} milliseconds) {@UserId} {@UserName} {@Request}&quot;,</file><file path="app/src/Application/Common/Behaviours/UnhandledExceptionBehaviour.cs">public class UnhandledExceptionBehaviour&lt;TRequest, TResponse&gt; : IPipelineBehavior&lt;TRequest, TResponse&gt;
+where TRequest : notnull
+⋮----
+public async Task&lt;TResponse&gt; Handle(TRequest request, RequestHandlerDelegate&lt;TResponse&gt; next, CancellationToken cancellationToken)
+⋮----
+_logger.LogError(ex, &quot;TodoApp Request: Unhandled Exception for Request {Name} {@Request}&quot;, requestName, request);</file><file path="app/src/Application/Common/Behaviours/ValidationBehaviour.cs">public class ValidationBehaviour&lt;TRequest, TResponse&gt; : IPipelineBehavior&lt;TRequest, TResponse&gt;
+where TRequest : notnull
+⋮----
+public async Task&lt;TResponse&gt; Handle(TRequest request, RequestHandlerDelegate&lt;TResponse&gt; next, CancellationToken cancellationToken)
+⋮----
+if (_validators.Any())
+⋮----
+var validationResults = await Task.WhenAll(
+_validators.Select(v =&gt;
+v.ValidateAsync(new ValidationContext&lt;TRequest&gt;(request), cancellationToken)));
+⋮----
+.Where(r =&gt; r.Errors.Any())
+.SelectMany(r =&gt; r.Errors)
+.ToList();
+⋮----
+throw new ValidationException(failures);</file><file path="app/src/Application/Common/Exceptions/ForbiddenAccessException.cs">public class ForbiddenAccessException : Exception</file><file path="app/src/Application/Common/Exceptions/ValidationException.cs">public class ValidationException : Exception
+⋮----
+.GroupBy(e =&gt; e.PropertyName, e =&gt; e.ErrorMessage)
+.ToDictionary(failureGroup =&gt; failureGroup.Key, failureGroup =&gt; failureGroup.ToArray());</file><file path="app/src/Application/Common/Interfaces/IApplicationDbContext.cs">public interface IApplicationDbContext
+⋮----
+Task&lt;int&gt; SaveChangesAsync(CancellationToken cancellationToken);</file><file path="app/src/Application/Common/Interfaces/IIdentityService.cs">public interface IIdentityService
+⋮----
+Task&lt;string?&gt; GetUserNameAsync(string userId);
+⋮----
+Task&lt;bool&gt; IsInRoleAsync(string userId, string role);
+⋮----
+Task&lt;bool&gt; AuthorizeAsync(string userId, string policyName);
+⋮----
+Task&lt;(Result Result, string UserId)&gt; CreateUserAsync(string userName, string password);
+⋮----
+Task&lt;Result&gt; DeleteUserAsync(string userId);</file><file path="app/src/Application/Common/Interfaces/IUser.cs">public interface IUser</file><file path="app/src/Application/Common/Models/LookupDto.cs">public class LookupDto
+⋮----
+private class Mapping : Profile</file><file path="app/src/Application/Common/Models/Result.cs">public class Result
+⋮----
+Errors = errors.ToArray();
+⋮----
+public static Result Success()
+⋮----
+return new Result(true, Array.Empty&lt;string&gt;());
+⋮----
+public static Result Failure(IEnumerable&lt;string&gt; errors)
+⋮----
+return new Result(false, errors);</file><file path="app/src/Application/Common/Security/AuthorizeAttribute.cs">public class AuthorizeAttribute : Attribute</file><file path="app/src/Application/TodoItems/Commands/CreateTodoItem/CreateTodoItem.cs">public class CreateTodoItemCommandHandler : IRequestHandler&lt;CreateTodoItemCommand, int&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task&lt;int&gt; Handle(CreateTodoItemCommand request, CancellationToken cancellationToken)
+⋮----
+var entity = new TodoItem
+⋮----
+_context.TodoItems.Add(entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoItems/Commands/CreateTodoItem/CreateTodoItemCommandValidator.cs">public class CreateTodoItemCommandValidator : AbstractValidator&lt;CreateTodoItemCommand&gt;
+⋮----
+.MaximumLength(200)
+.NotEmpty();</file><file path="app/src/Application/TodoItems/Commands/DeleteTodoItem/DeleteTodoItem.cs">public class DeleteTodoItemCommandHandler : IRequestHandler&lt;DeleteTodoItemCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task Handle(DeleteTodoItemCommand request, CancellationToken cancellationToken)
+⋮----
+.FindAsync([request.Id], cancellationToken);
+⋮----
+Guard.Against.NotFound(request.Id, entity);
+⋮----
+_context.TodoItems.Remove(entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoItems/Commands/UpdateTodoItem/UpdateTodoItem.cs">public class UpdateTodoItemCommandHandler : IRequestHandler&lt;UpdateTodoItemCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task Handle(UpdateTodoItemCommand request, CancellationToken cancellationToken)
+⋮----
+.FindAsync([request.Id], cancellationToken);
+⋮----
+Guard.Against.NotFound(request.Id, entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoItems/Commands/UpdateTodoItem/UpdateTodoItemCommandValidator.cs">public class UpdateTodoItemCommandValidator : AbstractValidator&lt;UpdateTodoItemCommand&gt;
+⋮----
+.MaximumLength(200)
+.NotEmpty();</file><file path="app/src/Application/TodoItems/Commands/UpdateTodoItemDetail/UpdateTodoItemDetail.cs">public class UpdateTodoItemDetailCommandHandler : IRequestHandler&lt;UpdateTodoItemDetailCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task Handle(UpdateTodoItemDetailCommand request, CancellationToken cancellationToken)
+⋮----
+.FindAsync([request.Id], cancellationToken);
+⋮----
+Guard.Against.NotFound(request.Id, entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoItems/EventHandlers/LogTodoItemCompleted.cs">public class LogTodoItemCompleted : INotificationHandler&lt;TodoItemCompletedEvent&gt;
+⋮----
+public Task Handle(TodoItemCompletedEvent notification, CancellationToken cancellationToken)
+⋮----
+_logger.LogInformation(&quot;TodoApp Domain Event: {DomainEvent}&quot;, notification.GetType().Name);</file><file path="app/src/Application/TodoLists/Commands/CreateTodoList/CreateTodoList.cs">public class CreateTodoListCommandHandler : IRequestHandler&lt;CreateTodoListCommand, int&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task&lt;int&gt; Handle(CreateTodoListCommand request, CancellationToken cancellationToken)
+⋮----
+var entity = new TodoList
+⋮----
+Colour = Colour.From(request.Colour ?? Colour.Grey)
+⋮----
+_context.TodoLists.Add(entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoLists/Commands/CreateTodoList/CreateTodoListCommandValidator.cs">public class CreateTodoListCommandValidator : AbstractValidator&lt;CreateTodoListCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+.NotEmpty()
+.MaximumLength(200)
+.MustAsync(BeUniqueTitle)
+.WithMessage(&quot;&apos;{PropertyName}&apos; must be unique.&quot;)
+.WithErrorCode(&quot;Unique&quot;);
+⋮----
+public async Task&lt;bool&gt; BeUniqueTitle(string title, CancellationToken cancellationToken)
+⋮----
+.AnyAsync(l =&gt; l.Title == title, cancellationToken);</file><file path="app/src/Application/TodoLists/Commands/DeleteTodoList/DeleteTodoList.cs">public class DeleteTodoListCommandHandler : IRequestHandler&lt;DeleteTodoListCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task Handle(DeleteTodoListCommand request, CancellationToken cancellationToken)
+⋮----
+.Where(l =&gt; l.Id == request.Id)
+.SingleOrDefaultAsync(cancellationToken);
+⋮----
+Guard.Against.NotFound(request.Id, entity);
+⋮----
+_context.TodoLists.Remove(entity);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoLists/Commands/UpdateTodoList/UpdateTodoList.cs">public class UpdateTodoListCommandHandler : IRequestHandler&lt;UpdateTodoListCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+public async Task Handle(UpdateTodoListCommand request, CancellationToken cancellationToken)
+⋮----
+.FindAsync([request.Id], cancellationToken);
+⋮----
+Guard.Against.NotFound(request.Id, entity);
+⋮----
+entity.Colour = Colour.From(request.Colour);
+⋮----
+await _context.SaveChangesAsync(cancellationToken);</file><file path="app/src/Application/TodoLists/Commands/UpdateTodoList/UpdateTodoListCommandValidator.cs">public class UpdateTodoListCommandValidator : AbstractValidator&lt;UpdateTodoListCommand&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+⋮----
+.NotEmpty()
+.MaximumLength(200)
+.MustAsync(BeUniqueTitle)
+.WithMessage(&quot;&apos;{PropertyName}&apos; must be unique.&quot;)
+.WithErrorCode(&quot;Unique&quot;);
+⋮----
+public async Task&lt;bool&gt; BeUniqueTitle(UpdateTodoListCommand model, string title, CancellationToken cancellationToken)
+⋮----
+.Where(l =&gt; l.Id != model.Id)
+.AnyAsync(l =&gt; l.Title == title, cancellationToken);</file><file path="app/src/Application/TodoLists/Queries/GetTodos/GetTodos.cs">public class GetTodosQueryHandler : IRequestHandler&lt;GetTodosQuery, TodosVm&gt;
+⋮----
+private readonly IApplicationDbContext _context;
+private readonly IMapper _mapper;
+⋮----
+public async Task&lt;TodosVm&gt; Handle(GetTodosQuery request, CancellationToken cancellationToken)
+⋮----
+return new TodosVm
+⋮----
+PriorityLevels = Enum.GetValues(typeof(PriorityLevel))
+⋮----
+.Select(p =&gt; new LookupDto { Id = (int)p, Title = p.ToString() })
+.ToList(),
+⋮----
+new ColourDto { Code = Colour.Grey, Name = nameof(Colour.Grey) },
+new ColourDto { Code = Colour.Purple, Name = nameof(Colour.Purple) },
+new ColourDto { Code = Colour.Blue, Name = nameof(Colour.Blue) },
+new ColourDto { Code = Colour.Teal, Name = nameof(Colour.Teal) },
+new ColourDto { Code = Colour.Green, Name = nameof(Colour.Green) },
+new ColourDto { Code = Colour.Orange, Name = nameof(Colour.Orange) },
+new ColourDto { Code = Colour.Red, Name = nameof(Colour.Red) },
+⋮----
+.AsNoTracking()
+⋮----
+.OrderBy(t =&gt; t.Title)
+.ToListAsync(cancellationToken)</file><file path="app/src/Application/TodoLists/Queries/GetTodos/TodoItemDto.cs">public class TodoItemDto
+⋮----
+private class Mapping : Profile
+⋮----
+CreateMap&lt;TodoItem, TodoItemDto&gt;().ForMember(d =&gt; d.Priority,
+opt =&gt; opt.MapFrom(s =&gt; (int)s.Priority));</file><file path="app/src/Application/TodoLists/Queries/GetTodos/TodoListDto.cs">public class TodoListDto
+⋮----
+private class Mapping : Profile</file><file path="app/src/Application/TodoLists/Queries/GetTodos/TodosVm.cs">public class TodosVm
+⋮----
+public class ColourDto</file><file path="app/src/Application/WeatherForecasts/Queries/GetWeatherForecasts/GetWeatherForecastsQuery.cs">public class GetWeatherForecastsQueryHandler : IRequestHandler&lt;GetWeatherForecastsQuery, IEnumerable&lt;WeatherForecast&gt;&gt;
+⋮----
+public async Task&lt;IEnumerable&lt;WeatherForecast&gt;&gt; Handle(GetWeatherForecastsQuery request, CancellationToken cancellationToken)
+⋮----
+var rng = new Random();
+⋮----
+return Enumerable.Range(1, 5).Select(index =&gt; new WeatherForecast
+⋮----
+Date = DateTime.Now.AddDays(index),
+TemperatureC = rng.Next(-20, 55),
+Summary = Summaries[rng.Next(Summaries.Length)]</file><file path="app/src/Application/WeatherForecasts/Queries/GetWeatherForecasts/WeatherForecast.cs">public class WeatherForecast</file><file path="app/src/Application/Application.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;RootNamespace&gt;TodoApp.Application&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.Application&lt;/AssemblyName&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Ardalis.GuardClauses&quot; /&gt;
+    &lt;PackageReference Include=&quot;AutoMapper&quot; /&gt;
+    &lt;PackageReference Include=&quot;FluentValidation.DependencyInjectionExtensions&quot; /&gt;
+    &lt;PackageReference Include=&quot;MediatR&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.Hosting&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Domain\Domain.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/Application/DependencyInjection.cs">public static class DependencyInjection
+⋮----
+public static void AddApplicationServices(this IHostApplicationBuilder builder)
+⋮----
+builder.Services.AddAutoMapper(cfg =&gt;
+cfg.AddMaps(Assembly.GetExecutingAssembly()));
+⋮----
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+⋮----
+builder.Services.AddMediatR(cfg =&gt; {
+cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+cfg.AddOpenRequestPreProcessor(typeof(LoggingBehaviour&lt;&gt;));
+cfg.AddOpenBehavior(typeof(UnhandledExceptionBehaviour&lt;,&gt;));
+cfg.AddOpenBehavior(typeof(AuthorizationBehaviour&lt;,&gt;));
+cfg.AddOpenBehavior(typeof(ValidationBehaviour&lt;,&gt;));
+cfg.AddOpenBehavior(typeof(PerformanceBehaviour&lt;,&gt;));</file><file path="app/src/Application/GlobalUsings.cs"></file><file path="app/src/Domain/Common/BaseAuditableEntity.cs">public abstract class BaseAuditableEntity : BaseEntity</file><file path="app/src/Domain/Common/BaseEntity.cs">public abstract class BaseEntity
+⋮----
+public IReadOnlyCollection&lt;BaseEvent&gt; DomainEvents =&gt; _domainEvents.AsReadOnly();
+⋮----
+public void AddDomainEvent(BaseEvent domainEvent)
+⋮----
+_domainEvents.Add(domainEvent);
+⋮----
+public void RemoveDomainEvent(BaseEvent domainEvent)
+⋮----
+_domainEvents.Remove(domainEvent);
+⋮----
+public void ClearDomainEvents()
+⋮----
+_domainEvents.Clear();</file><file path="app/src/Domain/Common/BaseEvent.cs">public abstract class BaseEvent : INotification</file><file path="app/src/Domain/Common/ValueObject.cs">public abstract class ValueObject
+⋮----
+protected static bool EqualOperator(ValueObject left, ValueObject right)
+⋮----
+protected static bool NotEqualOperator(ValueObject left, ValueObject right)
+⋮----
+protected abstract IEnumerable&lt;object&gt; GetEqualityComponents();
+⋮----
+public override bool Equals(object? obj)
+⋮----
+if (obj == null || obj.GetType() != GetType())
+⋮----
+return GetEqualityComponents().SequenceEqual(other.GetEqualityComponents());
+⋮----
+public override int GetHashCode()
+⋮----
+var hash = new HashCode();
+⋮----
+hash.Add(component);
+⋮----
+return hash.ToHashCode();</file><file path="app/src/Domain/Constants/Roles.cs">public abstract class Roles</file><file path="app/src/Domain/Entities/TodoItem.cs">public class TodoItem : BaseAuditableEntity
+⋮----
+AddDomainEvent(new TodoItemCompletedEvent(this));</file><file path="app/src/Domain/Entities/TodoList.cs">public class TodoList : BaseAuditableEntity</file><file path="app/src/Domain/Enums/PriorityLevel.cs"></file><file path="app/src/Domain/Events/TodoItemCompletedEvent.cs">public class TodoItemCompletedEvent : BaseEvent</file><file path="app/src/Domain/Exceptions/UnsupportedColourException.cs">public class UnsupportedColourException : Exception</file><file path="app/src/Domain/ValueObjects/Colour.cs">public class Colour(string code) : ValueObject
+⋮----
+public static Colour From(string code)
+⋮----
+var colour = new Colour(code);
+⋮----
+if (!SupportedColours.Contains(colour))
+⋮----
+throw new UnsupportedColourException(code);
+⋮----
+public string Code { get; private set; } = string.IsNullOrWhiteSpace(code)?&quot;#000000&quot;:code;
+⋮----
+return colour.ToString();
+⋮----
+public override string ToString()
+⋮----
+protected override IEnumerable&lt;object&gt; GetEqualityComponents()</file><file path="app/src/Domain/Domain.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;RootNamespace&gt;TodoApp.Domain&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.Domain&lt;/AssemblyName&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;MediatR.Contracts&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/Domain/GlobalUsings.cs"></file><file path="app/src/Infrastructure/Data/Configurations/TodoItemConfiguration.cs">public class TodoItemConfiguration : IEntityTypeConfiguration&lt;TodoItem&gt;
+⋮----
+public void Configure(EntityTypeBuilder&lt;TodoItem&gt; builder)
+⋮----
+builder.Property(t =&gt; t.Title)
+.HasMaxLength(200)
+.IsRequired();</file><file path="app/src/Infrastructure/Data/Configurations/TodoListConfiguration.cs">public class TodoListConfiguration : IEntityTypeConfiguration&lt;TodoList&gt;
+⋮----
+public void Configure(EntityTypeBuilder&lt;TodoList&gt; builder)
+⋮----
+builder.Property(t =&gt; t.Title)
+.HasMaxLength(200)
+.IsRequired();
+⋮----
+.OwnsOne(b =&gt; b.Colour);</file><file path="app/src/Infrastructure/Data/Interceptors/AuditableEntityInterceptor.cs">public class AuditableEntityInterceptor : SaveChangesInterceptor
+⋮----
+private readonly IUser _user;
+private readonly TimeProvider _dateTime;
+⋮----
+public override InterceptionResult&lt;int&gt; SavingChanges(DbContextEventData eventData, InterceptionResult&lt;int&gt; result)
+⋮----
+return base.SavingChanges(eventData, result);
+⋮----
+public override ValueTask&lt;InterceptionResult&lt;int&gt;&gt; SavingChangesAsync(DbContextEventData eventData, InterceptionResult&lt;int&gt; result, CancellationToken cancellationToken = default)
+⋮----
+return base.SavingChangesAsync(eventData, result, cancellationToken);
+⋮----
+public void UpdateEntities(DbContext? context)
+⋮----
+if (entry.State is EntityState.Added or EntityState.Modified || entry.HasChangedOwnedEntities())
+⋮----
+var utcNow = _dateTime.GetUtcNow();
+⋮----
+public static class Extensions
+⋮----
+public static bool HasChangedOwnedEntities(this EntityEntry entry) =&gt;
+entry.References.Any(r =&gt;
+⋮----
+r.TargetEntry.Metadata.IsOwned() &amp;&amp;</file><file path="app/src/Infrastructure/Data/Interceptors/DispatchDomainEventsInterceptor.cs">public class DispatchDomainEventsInterceptor : SaveChangesInterceptor
+⋮----
+private readonly IMediator _mediator;
+⋮----
+public override InterceptionResult&lt;int&gt; SavingChanges(DbContextEventData eventData, InterceptionResult&lt;int&gt; result)
+⋮----
+DispatchDomainEvents(eventData.Context).GetAwaiter().GetResult();
+⋮----
+return base.SavingChanges(eventData, result);
+⋮----
+public override async ValueTask&lt;InterceptionResult&lt;int&gt;&gt; SavingChangesAsync(DbContextEventData eventData, InterceptionResult&lt;int&gt; result, CancellationToken cancellationToken = default)
+⋮----
+return await base.SavingChangesAsync(eventData, result, cancellationToken);
+⋮----
+public async Task DispatchDomainEvents(DbContext? context)
+⋮----
+.Where(e =&gt; e.Entity.DomainEvents.Any())
+.Select(e =&gt; e.Entity);
+⋮----
+.SelectMany(e =&gt; e.DomainEvents)
+.ToList();
+⋮----
+entities.ToList().ForEach(e =&gt; e.ClearDomainEvents());
+⋮----
+await _mediator.Publish(domainEvent);</file><file path="app/src/Infrastructure/Data/ApplicationDbContext.cs">public class ApplicationDbContext : IdentityDbContext&lt;ApplicationUser&gt;, IApplicationDbContext
+⋮----
+protected override void OnModelCreating(ModelBuilder builder)
+⋮----
+base.OnModelCreating(builder);
+builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());</file><file path="app/src/Infrastructure/Data/ApplicationDbContextInitialiser.cs">public static class InitialiserExtensions
+⋮----
+public static async Task InitialiseDatabaseAsync(this WebApplication app)
+⋮----
+using var scope = app.Services.CreateScope();
+⋮----
+await initialiser.InitialiseAsync();
+await initialiser.SeedAsync();
+⋮----
+public class ApplicationDbContextInitialiser
+⋮----
+private readonly ApplicationDbContext _context;
+⋮----
+public async Task InitialiseAsync()
+⋮----
+await _context.Database.EnsureDeletedAsync();
+await _context.Database.EnsureCreatedAsync();
+⋮----
+_logger.LogError(ex, &quot;An error occurred while initialising the database.&quot;);
+⋮----
+public async Task SeedAsync()
+⋮----
+_logger.LogError(ex, &quot;An error occurred while seeding the database.&quot;);
+⋮----
+public async Task TrySeedAsync()
+⋮----
+var administratorRole = new IdentityRole(Roles.Administrator);
+⋮----
+if (_roleManager.Roles.All(r =&gt; r.Name != administratorRole.Name))
+⋮----
+await _roleManager.CreateAsync(administratorRole);
+⋮----
+var administrator = new ApplicationUser { UserName = &quot;administrator@localhost&quot;, Email = &quot;administrator@localhost&quot; };
+⋮----
+if (_userManager.Users.All(u =&gt; u.UserName != administrator.UserName))
+⋮----
+await _userManager.CreateAsync(administrator, &quot;Administrator1!&quot;);
+if (!string.IsNullOrWhiteSpace(administratorRole.Name))
+⋮----
+await _userManager.AddToRolesAsync(administrator, new [] { administratorRole.Name });
+⋮----
+if (!_context.TodoLists.Any())
+⋮----
+_context.TodoLists.Add(new TodoList
+⋮----
+new TodoItem { Title = &quot;Make a todo list 📃&quot; },
+new TodoItem { Title = &quot;Check off the first item ✅&quot; },
+new TodoItem { Title = &quot;Realise you&apos;ve already done two things on the list! 🤯&quot;},
+new TodoItem { Title = &quot;Reward yourself with a nice, long nap 🏆&quot; },
+⋮----
+await _context.SaveChangesAsync();</file><file path="app/src/Infrastructure/Identity/ApplicationUser.cs">public class ApplicationUser : IdentityUser</file><file path="app/src/Infrastructure/Identity/IdentityResultExtensions.cs">public static class IdentityResultExtensions
+⋮----
+public static Result ToApplicationResult(this IdentityResult result)
+⋮----
+? Result.Success()
+: Result.Failure(result.Errors.Select(e =&gt; e.Description));</file><file path="app/src/Infrastructure/Identity/IdentityService.cs">public class IdentityService : IIdentityService
+⋮----
+private readonly IAuthorizationService _authorizationService;
+⋮----
+public async Task&lt;string?&gt; GetUserNameAsync(string userId)
+⋮----
+var user = await _userManager.FindByIdAsync(userId);
+⋮----
+public async Task&lt;(Result Result, string UserId)&gt; CreateUserAsync(string userName, string password)
+⋮----
+var user = new ApplicationUser
+⋮----
+var result = await _userManager.CreateAsync(user, password);
+⋮----
+return (result.ToApplicationResult(), user.Id);
+⋮----
+public async Task&lt;bool&gt; IsInRoleAsync(string userId, string role)
+⋮----
+return user != null &amp;&amp; await _userManager.IsInRoleAsync(user, role);
+⋮----
+public async Task&lt;bool&gt; AuthorizeAsync(string userId, string policyName)
+⋮----
+var principal = await _userClaimsPrincipalFactory.CreateAsync(user);
+⋮----
+var result = await _authorizationService.AuthorizeAsync(principal, policyName);
+⋮----
+public async Task&lt;Result&gt; DeleteUserAsync(string userId)
+⋮----
+return user != null ? await DeleteUserAsync(user) : Result.Success();
+⋮----
+public async Task&lt;Result&gt; DeleteUserAsync(ApplicationUser user)
+⋮----
+var result = await _userManager.DeleteAsync(user);
+⋮----
+return result.ToApplicationResult();</file><file path="app/src/Infrastructure/DependencyInjection.cs">public static class DependencyInjection
+⋮----
+public static void AddInfrastructureServices(this IHostApplicationBuilder builder)
+⋮----
+var connectionString = builder.Configuration.GetConnectionString(Services.Database);
+Guard.Against.Null(connectionString, message: $&quot;Connection string &apos;{Services.Database}&apos; not found.&quot;);
+⋮----
+options.AddInterceptors(sp.GetServices&lt;ISaveChangesInterceptor&gt;());
+options.UseSqlite(connectionString);
+options.ConfigureWarnings(warnings =&gt; warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
+⋮----
+builder.Services.AddAuthentication(options =&gt;
+⋮----
+.AddIdentityCookies();
+⋮----
+builder.Services.AddAuthorizationBuilder();
+⋮----
+.AddSignInManager()
+.AddDefaultTokenProviders()
+.AddApiEndpoints();
+⋮----
+builder.Services.AddSingleton(TimeProvider.System);</file><file path="app/src/Infrastructure/GlobalUsings.cs"></file><file path="app/src/Infrastructure/Infrastructure.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;RootNamespace&gt;TodoApp.Infrastructure&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.Infrastructure&lt;/AssemblyName&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.Identity.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore.Sqlite&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Application\Application.csproj&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\Shared\Shared.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/ServiceDefaults/Extensions.cs">public static class Extensions
+⋮----
+public static TBuilder AddServiceDefaults&lt;TBuilder&gt;(this TBuilder builder) where TBuilder : IHostApplicationBuilder
+⋮----
+builder.ConfigureOpenTelemetry();
+⋮----
+builder.AddDefaultHealthChecks();
+⋮----
+builder.Services.AddServiceDiscovery();
+⋮----
+builder.Services.ConfigureHttpClientDefaults(http =&gt;
+⋮----
+http.AddStandardResilienceHandler();
+⋮----
+http.AddServiceDiscovery();
+⋮----
+public static TBuilder ConfigureOpenTelemetry&lt;TBuilder&gt;(this TBuilder builder) where TBuilder : IHostApplicationBuilder
+⋮----
+builder.Logging.AddOpenTelemetry(logging =&gt;
+⋮----
+builder.Services.AddOpenTelemetry()
+.WithMetrics(metrics =&gt;
+⋮----
+metrics.AddAspNetCoreInstrumentation()
+.AddHttpClientInstrumentation()
+.AddRuntimeInstrumentation();
+⋮----
+.WithTracing(tracing =&gt;
+⋮----
+tracing.AddSource(builder.Environment.ApplicationName)
+.AddAspNetCoreInstrumentation()
+⋮----
+.AddHttpClientInstrumentation();
+⋮----
+builder.AddOpenTelemetryExporters();
+⋮----
+private static TBuilder AddOpenTelemetryExporters&lt;TBuilder&gt;(this TBuilder builder) where TBuilder : IHostApplicationBuilder
+⋮----
+var useOtlpExporter = !string.IsNullOrWhiteSpace(builder.Configuration[&quot;OTEL_EXPORTER_OTLP_ENDPOINT&quot;]);
+⋮----
+builder.Services.AddOpenTelemetry().UseOtlpExporter();
+⋮----
+public static TBuilder AddDefaultHealthChecks&lt;TBuilder&gt;(this TBuilder builder) where TBuilder : IHostApplicationBuilder
+⋮----
+builder.Services.AddHealthChecks()
+⋮----
+.AddCheck(&quot;self&quot;, () =&gt; HealthCheckResult.Healthy(), [&quot;live&quot;]);
+⋮----
+public static WebApplication MapDefaultEndpoints(this WebApplication app)
+⋮----
+if (app.Environment.IsDevelopment())
+⋮----
+app.MapHealthChecks(&quot;/health&quot;);
+⋮----
+app.MapHealthChecks(&quot;/alive&quot;, new HealthCheckOptions
+⋮----
+Predicate = r =&gt; r.Tags.Contains(&quot;live&quot;)</file><file path="app/src/ServiceDefaults/ServiceDefaults.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;IsAspireSharedProject&gt;true&lt;/IsAspireSharedProject&gt;
+    &lt;RootNamespace&gt;TodoApp.ServiceDefaults&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.ServiceDefaults&lt;/AssemblyName&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;FrameworkReference Include=&quot;Microsoft.AspNetCore.App&quot; /&gt;
+    
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.Http.Resilience&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.ServiceDiscovery&quot; /&gt;
+    &lt;PackageReference Include=&quot;OpenTelemetry.Exporter.OpenTelemetryProtocol&quot; /&gt;
+    &lt;PackageReference Include=&quot;OpenTelemetry.Extensions.Hosting&quot; /&gt;
+    &lt;PackageReference Include=&quot;OpenTelemetry.Instrumentation.AspNetCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;OpenTelemetry.Instrumentation.Http&quot; /&gt;
+    &lt;PackageReference Include=&quot;OpenTelemetry.Instrumentation.Runtime&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/Shared/Services.cs">public static class Services</file><file path="app/src/Shared/Shared.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;RootNamespace&gt;TodoApp.Shared&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.Shared&lt;/AssemblyName&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+  &lt;/PropertyGroup&gt;
+
+&lt;/Project&gt;</file><file path="app/src/Web/ClientApp/src/api-authorization/login/login.component.html">&lt;article&gt;
+  &lt;h2&gt;Log in&lt;/h2&gt;
+  &lt;form (ngSubmit)=&quot;login()&quot; #loginForm=&quot;ngForm&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; [(ngModel)]=&quot;email&quot;
+      [attr.aria-invalid]=&quot;invalid ? true : null&quot;
+      aria-describedby=&quot;login-error&quot;
+      autocomplete=&quot;username&quot;
+      (ngModelChange)=&quot;invalid = false&quot; /&gt;
+    &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; [(ngModel)]=&quot;password&quot;
+      [attr.aria-invalid]=&quot;invalid ? true : null&quot;
+      aria-describedby=&quot;login-error&quot;
+      autocomplete=&quot;current-password&quot;
+      (ngModelChange)=&quot;invalid = false&quot; /&gt;
+    @if (invalid) {
+      &lt;small id=&quot;login-error&quot;&gt;Invalid email or password.&lt;/small&gt;
+    }
+    &lt;button type=&quot;submit&quot;&gt;Log in&lt;/button&gt;
+    &lt;p style=&quot;margin-top: 1rem&quot;&gt;Don&apos;t have an account? &lt;a [routerLink]=&quot;[&apos;/register&apos;]&quot;&gt;Register&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/article&gt;</file><file path="app/src/Web/ClientApp/src/api-authorization/login/login.component.ts">import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { Router, ActivatedRoute } from &apos;@angular/router&apos;;
+import { AuthService } from &apos;../auth.service&apos;;
+import { firstValueFrom } from &apos;rxjs&apos;;
+⋮----
+export class LoginComponent
+⋮----
+constructor(
+⋮----
+async login()</file><file path="app/src/Web/ClientApp/src/api-authorization/register/register.component.html">&lt;article&gt;
+  &lt;h2&gt;Register&lt;/h2&gt;
+  @if (error) {
+    &lt;p class=&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+  }
+  &lt;form (ngSubmit)=&quot;register()&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; [(ngModel)]=&quot;email&quot;
+      [attr.aria-invalid]=&quot;emailTouched ? !emailValid : null&quot;
+      aria-describedby=&quot;email-helper&quot;
+      autocomplete=&quot;username&quot;
+      (blur)=&quot;emailTouched = true&quot; /&gt;
+    &lt;small id=&quot;email-helper&quot;&gt;
+      {{ emailTouched &amp;&amp; !emailValid ? &apos;Please enter a valid email address.&apos; : &apos;&apos; }}
+    &lt;/small&gt;
+    &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; [(ngModel)]=&quot;password&quot;
+      [attr.aria-invalid]=&quot;passwordTouched ? !passwordValid : null&quot;
+      aria-describedby=&quot;password-helper&quot;
+      autocomplete=&quot;new-password&quot;
+      (blur)=&quot;passwordTouched = true&quot; /&gt;
+    &lt;small id=&quot;password-helper&quot;&gt;
+      {{ passwordTouched &amp;&amp; !passwordValid ? &apos;Password must be at least &apos; + minPasswordLength + &apos; characters.&apos; : &apos;&apos; }}
+    &lt;/small&gt;
+    &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+    &lt;p style=&quot;margin-top: 1rem&quot;&gt;Already have an account? &lt;a [routerLink]=&quot;[&apos;/login&apos;]&quot;&gt;Log in&lt;/a&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/article&gt;</file><file path="app/src/Web/ClientApp/src/api-authorization/register/register.component.ts">import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { Router } from &apos;@angular/router&apos;;
+import { AuthService } from &apos;../auth.service&apos;;
+import { firstValueFrom } from &apos;rxjs&apos;;
+⋮----
+export class RegisterComponent
+⋮----
+get emailValid()
+get passwordValid()
+⋮----
+constructor(private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef)
+⋮----
+async register()</file><file path="app/src/Web/ClientApp/src/api-authorization/auth.guard.ts">import { Injectable } from &apos;@angular/core&apos;;
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from &apos;@angular/router&apos;;
+import { Observable } from &apos;rxjs&apos;;
+import { tap, take } from &apos;rxjs/operators&apos;;
+import { AuthService } from &apos;./auth.service&apos;;
+⋮----
+export class AuthGuard implements CanActivate
+⋮----
+constructor(private authService: AuthService, private router: Router)
+⋮----
+canActivate(_route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable&lt;boolean&gt;</file><file path="app/src/Web/ClientApp/src/api-authorization/auth.service.ts">import { Injectable } from &apos;@angular/core&apos;;
+import { BehaviorSubject, Observable, of } from &apos;rxjs&apos;;
+import { tap, catchError, map } from &apos;rxjs/operators&apos;;
+import { LoginRequest, RegisterRequest, UsersClient } from &apos;../app/web-api-client&apos;;
+⋮----
+export class AuthService
+⋮----
+constructor(private usersClient: UsersClient)
+⋮----
+initialize(): Observable&lt;boolean&gt;
+⋮----
+login(email: string, password: string): Observable&lt;void&gt;
+⋮----
+register(email: string, password: string): Observable&lt;void&gt;
+⋮----
+logout(): Observable&lt;void&gt;</file><file path="app/src/Web/ClientApp/src/api-authorization/authorize.interceptor.spec.ts">import { TestBed, inject } from &apos;@angular/core/testing&apos;;
+import { provideRouter } from &apos;@angular/router&apos;;
+⋮----
+import { AuthorizeInterceptor } from &apos;./authorize.interceptor&apos;;</file><file path="app/src/Web/ClientApp/src/api-authorization/authorize.interceptor.ts">import { Injectable } from &apos;@angular/core&apos;;
+import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse } from &apos;@angular/common/http&apos;;
+import { Observable, throwError } from &apos;rxjs&apos;;
+import { catchError } from &apos;rxjs/operators&apos;;
+import { Router } from &apos;@angular/router&apos;;
+⋮----
+export class AuthorizeInterceptor implements HttpInterceptor
+⋮----
+constructor(private router: Router)
+⋮----
+intercept(req: HttpRequest&lt;any&gt;, next: HttpHandler): Observable&lt;HttpEvent&lt;any&gt;&gt;</file><file path="app/src/Web/ClientApp/src/app/counter/counter.component.html">&lt;h1&gt;Counter&lt;/h1&gt;
+
+&lt;p&gt;This is a simple example of an Angular component.&lt;/p&gt;
+
+&lt;p aria-live=&quot;polite&quot;&gt;Current count: &lt;strong&gt;{{ currentCount }}&lt;/strong&gt;&lt;/p&gt;
+
+&lt;button (click)=&quot;incrementCounter()&quot;&gt;Increment&lt;/button&gt;</file><file path="app/src/Web/ClientApp/src/app/counter/counter.component.spec.ts">import { ComponentFixture, TestBed } from &apos;@angular/core/testing&apos;;
+⋮----
+import { CounterComponent } from &apos;./counter.component&apos;;</file><file path="app/src/Web/ClientApp/src/app/counter/counter.component.ts">import { Component, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+⋮----
+export class CounterComponent
+⋮----
+public incrementCounter()</file><file path="app/src/Web/ClientApp/src/app/fetch-data/fetch-data.component.html">&lt;h1 id=&quot;tableLabel&quot;&gt;Weather forecast&lt;/h1&gt;
+
+&lt;p&gt;This component demonstrates fetching data from the server.&lt;/p&gt;
+@if (!forecasts?.length) {
+&lt;p&gt;&lt;em&gt;Loading...&lt;/em&gt;&lt;/p&gt;
+}
+@else{
+&lt;table class=&apos;table table-striped&apos; aria-labelledby=&quot;tableLabel&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Date&lt;/th&gt;
+      &lt;th&gt;Temp. (C)&lt;/th&gt;
+      &lt;th&gt;Temp. (F)&lt;/th&gt;
+      &lt;th&gt;Summary&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    @for (forecast of forecasts; track $index) {
+    &lt;tr&gt;
+      &lt;td&gt;{{ forecast.date | date }}&lt;/td&gt;
+      &lt;td&gt;{{ forecast.temperatureC }}&lt;/td&gt;
+      &lt;td&gt;{{ forecast.temperatureF }}&lt;/td&gt;
+      &lt;td&gt;{{ forecast.summary }}&lt;/td&gt;
+    &lt;/tr&gt;
+    }
+  &lt;/tbody&gt;
+&lt;/table&gt;
+}</file><file path="app/src/Web/ClientApp/src/app/fetch-data/fetch-data.component.ts">import { ChangeDetectorRef, Component } from &apos;@angular/core&apos;;
+import { WeatherForecastsClient, WeatherForecast } from &apos;../web-api-client&apos;;
+⋮----
+export class FetchDataComponent
+⋮----
+constructor(private client: WeatherForecastsClient, private cdr: ChangeDetectorRef)</file><file path="app/src/Web/ClientApp/src/app/home/home.component.html">&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;A full-stack application with an &lt;a href=&apos;https://angular.dev/&apos;&gt;Angular&lt;/a&gt; frontend and an &lt;a href=&apos;https://get.asp.net/&apos;&gt;ASP.NET Core&lt;/a&gt; backend, built with:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&apos;https://get.asp.net/&apos;&gt;ASP.NET Core&lt;/a&gt; and &lt;a href=&apos;https://learn.microsoft.com/en-us/dotnet/csharp/&apos;&gt;C#&lt;/a&gt; for cross-platform server-side code&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&apos;https://angular.dev/&apos;&gt;Angular&lt;/a&gt; and &lt;a href=&apos;http://www.typescriptlang.org/&apos;&gt;TypeScript&lt;/a&gt; for client-side code&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&apos;https://picocss.com/&apos;&gt;Pico CSS&lt;/a&gt; for layout and styling&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&apos;https://lucide.dev/&apos;&gt;Lucide&lt;/a&gt; for icons&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To help you get started:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Client-side navigation&lt;/strong&gt;. Click &lt;em&gt;Counter&lt;/em&gt; then &lt;em&gt;Back&lt;/em&gt; to return here.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Angular CLI integration&lt;/strong&gt;. In development mode, there&apos;s no need to run &lt;code&gt;ng serve&lt;/code&gt;. It runs in the background automatically, so your client-side resources are dynamically built on demand and the page refreshes when you modify any file.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Efficient production builds&lt;/strong&gt;. In production mode, development-time features are disabled, and your &lt;code&gt;dotnet publish&lt;/code&gt; configuration automatically invokes &lt;code&gt;ng build&lt;/code&gt; to produce minified, ahead-of-time compiled JavaScript files.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;code&gt;ClientApp&lt;/code&gt; subdirectory is a standard Angular CLI application. Open a command prompt there to run any &lt;code&gt;ng&lt;/code&gt; command (e.g., &lt;code&gt;ng test&lt;/code&gt;), or use &lt;code&gt;npm&lt;/code&gt; to install extra packages.&lt;/p&gt;</file><file path="app/src/Web/ClientApp/src/app/home/home.component.ts">import { Component, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+⋮----
+export class HomeComponent</file><file path="app/src/Web/ClientApp/src/app/nav-menu/nav-menu.component.html">&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a class=&quot;nav-brand&quot; [routerLink]=&quot;[&apos;/&apos;]&quot;&gt;Clean Architecture&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot; [routerLinkActiveOptions]=&quot;{ exact: true }&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/counter&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot;&gt;Counter&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/weather&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot;&gt;Weather&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/todo&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot;&gt;Tasks&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;ul&gt;
+      @if (isAuthenticated$ | async) {
+        &lt;li&gt;&lt;a href=&quot;#&quot; (click)=&quot;logout($event)&quot;&gt;Log out&lt;/a&gt;&lt;/li&gt;
+      } @else {
+        &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/login&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot;&gt;Log in&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a [routerLink]=&quot;[&apos;/register&apos;]&quot; [routerLinkActive]=&quot;[&apos;pico-active&apos;]&quot;&gt;Register&lt;/a&gt;&lt;/li&gt;
+      }
+      &lt;li aria-hidden=&quot;true&quot; class=&quot;nav-separator&quot;&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;app-theme-toggle /&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</file><file path="app/src/Web/ClientApp/src/app/nav-menu/nav-menu.component.scss"></file><file path="app/src/Web/ClientApp/src/app/nav-menu/nav-menu.component.ts">import { Component, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { Router } from &apos;@angular/router&apos;;
+import { AuthService } from &apos;../../api-authorization/auth.service&apos;;
+⋮----
+export class NavMenuComponent
+⋮----
+constructor(private authService: AuthService, private router: Router)
+⋮----
+logout(event: Event): void</file><file path="app/src/Web/ClientApp/src/app/theme-toggle/theme-toggle.component.html">&lt;button class=&quot;theme-toggle-btn&quot; (click)=&quot;cycle()&quot; [attr.aria-label]=&quot;label()&quot;&gt;
+  &lt;lucide-icon [name]=&quot;icon()&quot; [size]=&quot;22&quot; [strokeWidth]=&quot;2&quot;&gt;&lt;/lucide-icon&gt;
+&lt;/button&gt;</file><file path="app/src/Web/ClientApp/src/app/theme-toggle/theme-toggle.component.ts">import { Component, computed, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { ThemeService, Theme } from &apos;../theme.service&apos;;
+⋮----
+export class ThemeToggleComponent
+⋮----
+constructor(public themeService: ThemeService)
+⋮----
+cycle(): void</file><file path="app/src/Web/ClientApp/src/app/todo/todo.component.html">&lt;hgroup&gt;
+  &lt;h1&gt;Tasks&lt;/h1&gt;
+  &lt;p&gt;Manage your todo lists and tasks.&lt;/p&gt;
+&lt;/hgroup&gt;
+
+@if (!lists()) {
+  &lt;span aria-busy=&quot;true&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+} @else {
+  &lt;div class=&quot;todo-layout&quot;&gt;
+
+
+    &lt;div class=&quot;todo-sidebar&quot;&gt;
+      &lt;div class=&quot;todo-panel-header&quot;&gt;
+        &lt;h2&gt;Lists&lt;/h2&gt;
+        &lt;button class=&quot;icon-btn&quot; (click)=&quot;showNewListDialog()&quot;&gt;&lt;lucide-icon name=&quot;plus&quot; [size]=&quot;20&quot; [strokeWidth]=&quot;2&quot; /&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;
+        @for (list of lists(); track $index) {
+          &lt;li [attr.aria-current]=&quot;selectedList() === list ? &apos;true&apos; : null&quot;
+              (click)=&quot;selectedListId.set(list.id)&quot;&gt;
+            &lt;span class=&quot;colour-dot&quot; [style.background]=&quot;list.colour&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;span&gt;{{ list.title }}&lt;/span&gt;
+            &lt;small&gt;{{ remainingItems(list) }}&lt;/small&gt;
+          &lt;/li&gt;
+        }
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+
+    @if (selectedList()) {
+      &lt;div class=&quot;todo-main&quot;&gt;
+        &lt;div class=&quot;todo-panel-header&quot;&gt;
+          &lt;h2 [style.color]=&quot;selectedList()!.colour&quot;&gt;{{ selectedList()!.title }}&lt;/h2&gt;
+          &lt;button class=&quot;icon-btn&quot; (click)=&quot;showListOptionsDialog()&quot;&gt;&lt;lucide-icon name=&quot;settings&quot; [size]=&quot;20&quot; [strokeWidth]=&quot;2&quot; /&gt;&lt;/button&gt;
+        &lt;/div&gt;
+
+        @for (item of selectedList()!.items; track $index; let i = $index) {
+          &lt;div class=&quot;todo-item&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; [(ngModel)]=&quot;item.done&quot; (change)=&quot;updateItem(item)&quot; /&gt;
+            @if (item === editingItem()) {
+              &lt;input id=&quot;{{ &apos;itemTitle&apos; + i }}&quot; type=&quot;text&quot; class=&quot;todo-item-input&quot;
+                [(ngModel)]=&quot;item.title&quot; (keyup.enter)=&quot;updateItem(item)&quot;
+                (keyup.escape)=&quot;cancelEdit(); $event.target.blur()&quot;
+                (blur)=&quot;editingItem() &amp;&amp; updateItem(item)&quot;
+                autofocus maxlength=&quot;200&quot; /&gt;
+            } @else {
+              &lt;span class=&quot;todo-item-text&quot; [class.todo-done]=&quot;item.done&quot;
+                (click)=&quot;editItem(item, &apos;itemTitle&apos; + i)&quot;&gt;{{ item.title }}&lt;/span&gt;
+            }
+            @if (item.id !== 0) {
+              &lt;button class=&quot;icon-btn&quot; (click)=&quot;showItemDetailsDialog(item)&quot;&gt;&lt;lucide-icon name=&quot;more-horizontal&quot; [size]=&quot;20&quot; [strokeWidth]=&quot;2&quot; /&gt;&lt;/button&gt;
+            }
+          &lt;/div&gt;
+        }
+
+        &lt;div class=&quot;todo-item todo-new-item&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; disabled /&gt;
+          @if (addingItem()) {
+            &lt;input id=&quot;newItemInput&quot; type=&quot;text&quot; class=&quot;todo-item-input&quot;
+              [(ngModel)]=&quot;newItemTitle&quot;
+              (keyup.enter)=&quot;commitNewItem()&quot;
+              (keyup.escape)=&quot;cancelNewItem(); $event.target.blur()&quot;
+              (blur)=&quot;addingItem() &amp;&amp; commitNewItem()&quot;
+              maxlength=&quot;200&quot; /&gt;
+          } @else {
+            &lt;span class=&quot;todo-item-text todo-new-item-placeholder&quot; (click)=&quot;startAddingItem()&quot;&gt;New task…&lt;/span&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    }
+
+  &lt;/div&gt;
+}
+
+
+&lt;dialog #newListDialog&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;h3&gt;New List&lt;/h3&gt;
+      &lt;button rel=&quot;prev&quot; aria-label=&quot;Close&quot; (click)=&quot;newListCancelled()&quot;&gt;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;label for=&quot;title&quot;&gt;Title&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;title&quot; placeholder=&quot;List title&amp;hellip;&quot; [(ngModel)]=&quot;newListEditor.title&quot;
+      [attr.aria-invalid]=&quot;newListError() ? &apos;true&apos; : null&quot;
+      (keyup.enter)=&quot;addList()&quot; maxlength=&quot;200&quot; /&gt;
+    @if (newListError()) {
+      &lt;small&gt;{{ newListError() }}&lt;/small&gt;
+    }
+    &lt;label&gt;Colour&lt;/label&gt;
+    &lt;div class=&quot;colour-picker&quot;&gt;
+      @for (c of colours(); track c.code) {
+        &lt;button type=&quot;button&quot; class=&quot;colour-swatch&quot;
+          [style.background]=&quot;c.code&quot;
+          [class.selected]=&quot;newListEditor.colour === c.code&quot;
+          [attr.aria-label]=&quot;c.name&quot;
+          (click)=&quot;newListEditor.colour = c.code&quot;&gt;&lt;/button&gt;
+      }
+    &lt;/div&gt;
+    &lt;footer&gt;
+      &lt;button class=&quot;secondary&quot; (click)=&quot;newListCancelled()&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button (click)=&quot;addList()&quot;&gt;Create&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;
+
+
+&lt;dialog #listOptionsDialog&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;h3&gt;List Options&lt;/h3&gt;
+      &lt;button rel=&quot;prev&quot; aria-label=&quot;Close&quot; (click)=&quot;closeListOptionsDialog()&quot;&gt;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;label for=&quot;inputListTitle&quot;&gt;Title&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;inputListTitle&quot; placeholder=&quot;List name&amp;hellip;&quot;
+      [(ngModel)]=&quot;listOptionsEditor.title&quot; (keyup.enter)=&quot;updateListOptions()&quot; maxlength=&quot;200&quot; /&gt;
+    &lt;label&gt;Colour&lt;/label&gt;
+    &lt;div class=&quot;colour-picker&quot;&gt;
+      @for (c of colours(); track c.code) {
+        &lt;button type=&quot;button&quot; class=&quot;colour-swatch&quot;
+          [style.background]=&quot;c.code&quot;
+          [class.selected]=&quot;listOptionsEditor.colour === c.code&quot;
+          [attr.aria-label]=&quot;c.name&quot;
+          (click)=&quot;listOptionsEditor.colour = c.code&quot;&gt;&lt;/button&gt;
+      }
+    &lt;/div&gt;
+    &lt;footer&gt;
+      &lt;button class=&quot;danger&quot; style=&quot;margin-inline-end: auto&quot; (click)=&quot;confirmDeleteList()&quot;&gt;Delete&lt;/button&gt;
+      &lt;button class=&quot;secondary&quot; (click)=&quot;closeListOptionsDialog()&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button (click)=&quot;updateListOptions()&quot;&gt;Update&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;
+
+
+&lt;dialog #deleteListDialog&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;h3&gt;Delete &quot;{{ selectedList()?.title }}&quot;?&lt;/h3&gt;
+      &lt;button rel=&quot;prev&quot; aria-label=&quot;Close&quot; (click)=&quot;closeDeleteListDialog()&quot;&gt;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;p&gt;All items will be permanently deleted.&lt;/p&gt;
+    &lt;footer&gt;
+      &lt;button class=&quot;secondary&quot; (click)=&quot;closeDeleteListDialog()&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button class=&quot;danger&quot; style=&quot;--pico-background-color: var(--pico-del-color); --pico-border-color: var(--pico-del-color); --pico-color: #fff;&quot; (click)=&quot;deleteListConfirmed()&quot;&gt;Delete&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;
+
+
+&lt;dialog #itemDetailsDialog&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;h3&gt;Item Details&lt;/h3&gt;
+      &lt;button rel=&quot;prev&quot; aria-label=&quot;Close&quot; (click)=&quot;closeItemDetailsDialog()&quot;&gt;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;label for=&quot;itemList&quot;&gt;List&lt;/label&gt;
+    &lt;select id=&quot;itemList&quot; [(ngModel)]=&quot;itemDetailsEditor.listId&quot;&gt;
+      @for (list of lists(); track $index) {
+        &lt;option [ngValue]=&quot;list.id&quot;&gt;{{ list.title }}&lt;/option&gt;
+      }
+    &lt;/select&gt;
+    &lt;label for=&quot;priority&quot;&gt;Priority&lt;/label&gt;
+    &lt;select id=&quot;priority&quot; [(ngModel)]=&quot;itemDetailsEditor.priority&quot;&gt;
+      @for (level of priorityLevels(); track $index) {
+        &lt;option [ngValue]=&quot;level.id&quot;&gt;{{ level.title }}&lt;/option&gt;
+      }
+    &lt;/select&gt;
+    &lt;label for=&quot;note&quot;&gt;Note&lt;/label&gt;
+    &lt;textarea id=&quot;note&quot; rows=&quot;3&quot; [(ngModel)]=&quot;itemDetailsEditor.note&quot;&gt;&lt;/textarea&gt;
+    &lt;footer&gt;
+      &lt;button class=&quot;danger&quot; style=&quot;margin-inline-end: auto&quot; (click)=&quot;deleteItem(selectedItem()!)&quot;&gt;Delete&lt;/button&gt;
+      &lt;button class=&quot;secondary&quot; (click)=&quot;closeItemDetailsDialog()&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button (click)=&quot;updateItemDetails()&quot;&gt;Update&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;</file><file path="app/src/Web/ClientApp/src/app/todo/todo.component.scss"></file><file path="app/src/Web/ClientApp/src/app/todo/todo.component.ts">import { Component, OnInit, ViewChild, ElementRef, signal, computed, effect, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { TodoListsClient, TodoItemsClient,
+  TodoListDto, TodoItemDto, LookupDto,
+  CreateTodoListCommand, UpdateTodoListCommand,
+  CreateTodoItemCommand, UpdateTodoItemCommand, UpdateTodoItemDetailCommand
+} from &apos;../web-api-client&apos;;
+⋮----
+export class TasksComponent implements OnInit
+⋮----
+constructor(
+    private listsClient: TodoListsClient,
+    private itemsClient: TodoItemsClient
+)
+⋮----
+ngOnInit(): void
+⋮----
+// Lists
+remainingItems(list: TodoListDto): number
+⋮----
+showNewListDialog(): void
+⋮----
+newListCancelled(): void
+⋮----
+addList(): void
+⋮----
+showListOptionsDialog(): void
+⋮----
+closeListOptionsDialog(): void
+⋮----
+updateListOptions(): void
+⋮----
+confirmDeleteList(): void
+⋮----
+closeDeleteListDialog(): void
+⋮----
+deleteListConfirmed(): void
+⋮----
+showItemDetailsDialog(item: TodoItemDto): void
+⋮----
+closeItemDetailsDialog(): void
+⋮----
+updateItemDetails(): void
+⋮----
+startAddingItem(): void
+⋮----
+cancelNewItem(): void
+⋮----
+commitNewItem(): void
+⋮----
+editItem(item: TodoItemDto, inputId: string): void
+⋮----
+cancelEdit(): void
+⋮----
+updateItem(item: TodoItemDto): void
+⋮----
+deleteItem(item: TodoItemDto): void</file><file path="app/src/Web/ClientApp/src/app/weather/weather.component.html">&lt;h1&gt;Weather&lt;/h1&gt;
+&lt;p&gt;This component demonstrates fetching data from the server.&lt;/p&gt;
+
+@if (loading) {
+  &lt;span aria-busy=&quot;true&quot;&gt;Fetching your weather forecast&amp;hellip;&lt;/span&gt;
+}
+@if (error) {
+  &lt;p class=&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+}
+@if (!loading &amp;&amp; !error) {
+  &lt;table aria-label=&quot;Weather forecast&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Date&lt;/th&gt;
+        &lt;th&gt;Temp. (C)&lt;/th&gt;
+        &lt;th&gt;Temp. (F)&lt;/th&gt;
+        &lt;th&gt;Summary&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      @for (forecast of forecasts; track forecast.date) {
+        &lt;tr&gt;
+          &lt;td&gt;{{ forecast.date | date }}&lt;/td&gt;
+          &lt;td&gt;{{ forecast.temperatureC }}&lt;/td&gt;
+          &lt;td&gt;{{ forecast.temperatureF }}&lt;/td&gt;
+          &lt;td&gt;{{ forecast.summary }}&lt;/td&gt;
+        &lt;/tr&gt;
+      }
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+}</file><file path="app/src/Web/ClientApp/src/app/weather/weather.component.ts">import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+import { WeatherForecastsClient, WeatherForecast } from &apos;../web-api-client&apos;;
+⋮----
+export class WeatherComponent
+⋮----
+constructor(private client: WeatherForecastsClient, private cdr: ChangeDetectorRef)</file><file path="app/src/Web/ClientApp/src/app/app.component.html">&lt;app-nav-menu&gt;&lt;/app-nav-menu&gt;
+&lt;main&gt;
+  &lt;router-outlet&gt;&lt;/router-outlet&gt;
+&lt;/main&gt;</file><file path="app/src/Web/ClientApp/src/app/app.component.ts">import { Component, ChangeDetectionStrategy } from &apos;@angular/core&apos;;
+⋮----
+export class AppComponent</file><file path="app/src/Web/ClientApp/src/app/app.module.ts">import { APP_ID, NgModule, inject, provideAppInitializer } from &apos;@angular/core&apos;;
+import { BrowserModule } from &apos;@angular/platform-browser&apos;;
+import { FormsModule } from &apos;@angular/forms&apos;;
+import { RouterModule } from &apos;@angular/router&apos;;
+import { LucideAngularModule, Sun, Moon, Laptop, Plus, Settings, MoreHorizontal } from &apos;lucide-angular&apos;;
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from &apos;@angular/common/http&apos;;
+⋮----
+import { AppComponent } from &apos;./app.component&apos;;
+import { NavMenuComponent } from &apos;./nav-menu/nav-menu.component&apos;;
+import { HomeComponent } from &apos;./home/home.component&apos;;
+import { CounterComponent } from &apos;./counter/counter.component&apos;;
+import { WeatherComponent } from &apos;./weather/weather.component&apos;;
+import { TasksComponent } from &apos;./todo/todo.component&apos;;
+import { ThemeToggleComponent } from &apos;./theme-toggle/theme-toggle.component&apos;;
+import { API_BASE_URL } from &apos;./web-api-client&apos;;
+import { AuthorizeInterceptor } from &apos;../api-authorization/authorize.interceptor&apos;;
+import { LoginComponent } from &apos;../api-authorization/login/login.component&apos;;
+import { RegisterComponent } from &apos;../api-authorization/register/register.component&apos;;
+import { AuthGuard } from &apos;../api-authorization/auth.guard&apos;;
+import { AuthService } from &apos;../api-authorization/auth.service&apos;;
+⋮----
+export function getApiBaseUrl(): string
+⋮----
+export class AppModule</file><file path="app/src/Web/ClientApp/src/app/app.server.module.ts">import { NgModule } from &apos;@angular/core&apos;;
+import { ServerModule } from &apos;@angular/platform-server&apos;;
+import { AppComponent } from &apos;./app.component&apos;;
+import { AppModule } from &apos;./app.module&apos;;
+⋮----
+export class AppServerModule</file><file path="app/src/Web/ClientApp/src/app/theme.service.ts">import { Injectable, signal } from &apos;@angular/core&apos;;
+⋮----
+export type Theme = &apos;auto&apos; | &apos;light&apos; | &apos;dark&apos;;
+⋮----
+export class ThemeService
+⋮----
+constructor()
+⋮----
+setTheme(value: Theme): void
+⋮----
+private applyTheme(theme: Theme): void</file><file path="app/src/Web/ClientApp/src/assets/.gitkeep"></file><file path="app/src/Web/ClientApp/src/environments/environment.prod.ts"></file><file path="app/src/Web/ClientApp/src/environments/environment.ts"></file><file path="app/src/Web/ClientApp/src/index.html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;title&gt;Clean Architecture&lt;/title&gt;
+    &lt;base href=&quot;/&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;favicon.png&quot; /&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Outfit:wght@600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+    &lt;script&gt;
+      (function () {
+        var theme = localStorage.getItem(&apos;picoColorScheme&apos;);
+        if (theme &amp;&amp; theme !== &apos;auto&apos;) {
+          document.documentElement.setAttribute(&apos;data-theme&apos;, theme);
+        }
+      })();
+    &lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;app-root&gt;Loading...&lt;/app-root&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</file><file path="app/src/Web/ClientApp/src/main.ts">import { enableProdMode } from &apos;@angular/core&apos;;
+import { platformBrowser } from &apos;@angular/platform-browser&apos;;
+⋮----
+import { AppModule } from &apos;./app/app.module&apos;;
+import { environment } from &apos;./environments/environment&apos;;
+⋮----
+export function getBaseUrl()</file><file path="app/src/Web/ClientApp/src/polyfills.ts"></file><file path="app/src/Web/ClientApp/src/styles.scss">@use &quot;sass:map&quot;;
+@use &quot;@picocss/pico/scss/index&quot; as * with (
+  $theme-color: &quot;violet&quot;,
+  $semantic-root-element: &quot;app-root&quot;,
+  $enable-semantic-container: true,
+  $enable-classes: false
+);
+
+
+html {
+  font-size: 95%;
+}
+
+:root {
+  --pico-font-family-sans-serif: &quot;Inter&quot;, system-ui, sans-serif;
+  --pico-font-family-headings: &quot;Outfit&quot;, sans-serif;
+  --pico-font-family-monospace: &quot;JetBrains Mono&quot;, monospace;
+  --pico-border-radius: 0.375rem;
+  --pico-line-height: 1.5;
+}
+
+
+:root {
+  --header-height: 4.5rem;
+}
+
+app-nav-menu &gt; header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--header-height);
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--pico-background-color) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+app-nav-menu &gt; header nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--pico-block-spacing-horizontal);
+
+  @media (min-width: 576px)  { max-width: 510px;  padding-inline: 0; }
+  @media (min-width: 768px)  { max-width: 700px; }
+  @media (min-width: 1024px) { max-width: 950px; }
+  @media (min-width: 1280px) { max-width: 1200px; }
+  @media (min-width: 1536px) { max-width: 1450px; }
+}
+
+
+app-root &gt; main {
+  padding-top: calc(var(--header-height) + var(--pico-block-spacing-vertical) * 2);
+}
+
+
+app-nav-menu &gt; header nav &gt; ul:first-child a {
+  font-family: &quot;Outfit&quot;, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--pico-contrast);
+}
+
+
+app-root &gt; main:has(&gt; app-login, &gt; app-register) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+
+  &gt; app-login,
+  &gt; app-register {
+    display: contents;
+  }
+
+  &gt; app-login &gt; article,
+  &gt; app-register &gt; article {
+    width: 100%;
+    max-width: map.get(map.get($breakpoints, &quot;md&quot;), &quot;viewport&quot;);
+  }
+}
+
+
+[data-theme=&quot;dark&quot;] {
+  --pico-del-color: #f05050;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=&quot;light&quot;]) {
+    --pico-del-color: #f05050;
+  }
+}
+
+
+.nav-separator {
+  width: 1px;
+  height: 1.2rem;
+  background: var(--pico-muted-border-color);
+  padding: 0;
+  margin-inline: 0.25rem;
+}
+
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  line-height: 1;
+  color: var(--pico-muted-color);
+  cursor: pointer;
+  --pico-form-element-spacing-vertical: 0;
+  --pico-form-element-spacing-horizontal: 0;
+
+  &amp;:hover {
+    background: none;
+    color: var(--pico-primary);
+  }
+}
+
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+  line-height: 1;
+  flex-shrink: 0;
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--pico-muted-color);
+  box-shadow: none !important;
+  --pico-form-element-spacing-vertical: 0;
+  --pico-form-element-spacing-horizontal: 0;
+
+  &amp;:hover {
+    color: var(--pico-primary);
+  }
+
+  lucide-icon {
+    display: flex;
+  }
+}
+
+
+.todo-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: calc(var(--pico-block-spacing-horizontal) * 2);
+  align-items: start;
+}
+
+.todo-sidebar {
+  border-right: 1px solid var(--pico-muted-border-color);
+  padding-right: calc(var(--pico-block-spacing-horizontal) * 2);
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(var(--pico-spacing) * 0.4) calc(var(--pico-spacing) * 0.5);
+    border-radius: var(--pico-border-radius);
+    cursor: pointer;
+    color: var(--pico-muted-color);
+
+    &amp;[aria-current=&quot;true&quot;] {
+      background: var(--pico-primary-background);
+      color: var(--pico-primary-inverse);
+    }
+
+    &amp;:hover:not([aria-current=&quot;true&quot;]) {
+      background: var(--pico-card-sectioning-background-color);
+      color: var(--pico-color);
+    }
+
+    small {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+  }
+}
+
+.todo-main {
+  min-width: 0;
+  padding-left: var(--pico-spacing);
+}
+
+.todo-panel-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: var(--pico-spacing);
+}
+
+.todo-item {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--pico-spacing) * 0.5);
+  padding-block: calc(var(--pico-spacing) * 0.35);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+
+  input[type=&quot;checkbox&quot;] {
+    margin: 0;
+    flex-shrink: 0;
+    align-self: center;
+  }
+}
+
+.todo-item-text {
+  flex: 1;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.todo-done {
+  text-decoration: line-through;
+  color: var(--pico-muted-color);
+}
+
+.todo-item-input {
+  flex: 1;
+  align-self: center;
+  margin: 0 !important;
+  padding: 0;
+  min-height: unset;
+  --pico-form-element-spacing-horizontal: 0;
+  --pico-form-element-spacing-vertical: 0;
+  border: none;
+  border-bottom: 1px solid var(--pico-primary);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  &amp;:not(:focus) {
+    border-bottom-color: transparent;
+  }
+}
+
+.todo-new-item {
+  border-bottom: none;
+
+  input[type=&quot;checkbox&quot;] {
+    opacity: 0.3;
+  }
+}
+
+.todo-new-item-placeholder {
+  color: var(--pico-muted-color);
+  cursor: pointer;
+}
+
+.colour-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.colour-picker {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--pico-spacing);
+}
+
+.colour-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--pico-muted-border-color);
+  cursor: pointer;
+  padding: 0;
+
+  &amp;.selected {
+    border-color: var(--pico-primary);
+    box-shadow: 0 0 0 2px var(--pico-primary);
+  }
+}
+
+
+dialog article header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &gt; :first-child {
+    margin: 0;
+  }
+
+  &gt; button[rel=&quot;prev&quot;] {
+    position: static;
+    margin: 0;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+}
+
+dialog article footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(var(--pico-spacing) * 0.5);
+}
+
+
+button.secondary,
+[type=&quot;submit&quot;].secondary,
+[type=&quot;button&quot;].secondary,
+[role=&quot;button&quot;].secondary {
+  --pico-background-color: transparent;
+  --pico-border-color: var(--pico-secondary);
+  --pico-color: var(--pico-secondary);
+
+  &amp;:is(:hover, :active, :focus) {
+    --pico-background-color: color-mix(in srgb, var(--pico-secondary) 10%, transparent);
+    --pico-border-color: var(--pico-secondary-hover);
+    --pico-color: var(--pico-secondary-hover);
+  }
+}
+
+button.danger,
+[type=&quot;submit&quot;].danger,
+[type=&quot;button&quot;].danger,
+[role=&quot;button&quot;].danger {
+  --pico-background-color: transparent;
+  --pico-border-color: var(--pico-del-color);
+  --pico-color: var(--pico-del-color);
+
+  &amp;:is(:hover, :active, :focus) {
+    --pico-background-color: color-mix(in srgb, var(--pico-del-color) 10%, transparent);
+    --pico-border-color: color-mix(in srgb, var(--pico-del-color) 80%, black);
+    --pico-color: color-mix(in srgb, var(--pico-del-color) 80%, black);
+  }
+}
+
+.error {
+  color: var(--pico-del-color);
+}</file><file path="app/src/Web/ClientApp/.editorconfig"># Editor configuration, see http://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.ts]
+quote_type = single
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+[*.{razor,cshtml}]
+charset = utf-8-bom</file><file path="app/src/Web/ClientApp/.gitignore"># See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+/dist
+/dist-server
+/tmp
+/out-tsc
+/.angular
+
+# dependencies
+/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db</file><file path="app/src/Web/ClientApp/angular.json">{
+  &quot;$schema&quot;: &quot;./node_modules/@angular/cli/lib/config/schema.json&quot;,
+  &quot;version&quot;: 1,
+  &quot;newProjectRoot&quot;: &quot;projects&quot;,
+  &quot;projects&quot;: {
+    &quot;TodoApp.Web&quot;: {
+      &quot;projectType&quot;: &quot;application&quot;,
+      &quot;schematics&quot;: {
+        &quot;@schematics/angular:application&quot;: {
+          &quot;strict&quot;: true
+        }
+      },
+      &quot;root&quot;: &quot;&quot;,
+      &quot;sourceRoot&quot;: &quot;src&quot;,
+      &quot;prefix&quot;: &quot;app&quot;,
+      &quot;architect&quot;: {
+        &quot;build&quot;: {
+          &quot;builder&quot;: &quot;@angular/build:application&quot;,
+          &quot;options&quot;: {
+            &quot;outputPath&quot;: &quot;dist&quot;,
+            &quot;index&quot;: &quot;src/index.html&quot;,
+            &quot;browser&quot;: &quot;src/main.ts&quot;,
+            &quot;polyfills&quot;: [
+              &quot;zone.js&quot;
+            ],
+            &quot;tsConfig&quot;: &quot;tsconfig.app.json&quot;,
+            &quot;allowedCommonJsDependencies&quot;: [
+              &quot;oidc-client&quot;
+            ],
+            &quot;assets&quot;: [
+              &quot;src/assets&quot;,
+              {
+                &quot;glob&quot;: &quot;favicon.png&quot;,
+                &quot;input&quot;: &quot;src&quot;,
+                &quot;output&quot;: &quot;/&quot;
+              }
+            ],
+            &quot;styles&quot;: [
+              &quot;src/styles.scss&quot;
+            ],
+            &quot;scripts&quot;: []
+          },
+          &quot;configurations&quot;: {
+            &quot;production&quot;: {
+              &quot;budgets&quot;: [
+                {
+                  &quot;type&quot;: &quot;initial&quot;,
+                  &quot;maximumWarning&quot;: &quot;1mb&quot;,
+                  &quot;maximumError&quot;: &quot;5mb&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;anyComponentStyle&quot;,
+                  &quot;maximumWarning&quot;: &quot;2kb&quot;,
+                  &quot;maximumError&quot;: &quot;4kb&quot;
+                }
+              ],
+              &quot;fileReplacements&quot;: [
+                {
+                  &quot;replace&quot;: &quot;src/environments/environment.ts&quot;,
+                  &quot;with&quot;: &quot;src/environments/environment.prod.ts&quot;
+                }
+              ],
+              &quot;outputHashing&quot;: &quot;all&quot;
+            },
+            &quot;development&quot;: {
+              &quot;optimization&quot;: false,
+              &quot;extractLicenses&quot;: false,
+              &quot;sourceMap&quot;: true,
+              &quot;namedChunks&quot;: true
+            },
+            &quot;testing&quot;: {
+              &quot;aot&quot;: false,
+              &quot;optimization&quot;: false,
+              &quot;extractLicenses&quot;: false,
+              &quot;assets&quot;: [
+                &quot;src/assets&quot;
+              ],
+              &quot;polyfills&quot;: [
+                &quot;zone.js&quot;,
+                &quot;zone.js/testing&quot;
+              ]
+            }
+          },
+          &quot;defaultConfiguration&quot;: &quot;production&quot;
+        },
+        &quot;serve&quot;: {
+          &quot;builder&quot;: &quot;@angular/build:dev-server&quot;,
+          &quot;configurations&quot;: {
+            &quot;production&quot;: {
+              &quot;buildTarget&quot;: &quot;TodoApp.Web:build:production&quot;
+            },
+            &quot;development&quot;: {
+              &quot;proxyConfig&quot;: &quot;proxy.conf.js&quot;,
+              &quot;buildTarget&quot;: &quot;TodoApp.Web:build:development&quot;
+            }
+          },
+          &quot;defaultConfiguration&quot;: &quot;development&quot;
+        },
+        &quot;extract-i18n&quot;: {
+          &quot;builder&quot;: &quot;@angular/build:extract-i18n&quot;,
+          &quot;options&quot;: {
+            &quot;buildTarget&quot;: &quot;TodoApp.Web:build&quot;
+          }
+        },
+        &quot;test&quot;: {
+          &quot;builder&quot;: &quot;@angular/build:unit-test&quot;,
+          &quot;options&quot;: {
+            &quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;,
+            &quot;reporters&quot;: [
+              &quot;default&quot;
+            ],
+            &quot;coverageReporters&quot;: [
+              &quot;html&quot;,
+              &quot;text-summary&quot;
+            ],
+            &quot;buildTarget&quot;: &quot;:build:testing&quot;,
+            &quot;runner&quot;: &quot;vitest&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;cli&quot;: {
+    &quot;analytics&quot;: false
+  }
+}</file><file path="app/src/Web/ClientApp/nswag.json">{
+  &quot;runtime&quot;: &quot;Net100&quot;,
+  &quot;defaultVariables&quot;: null,
+  &quot;documentGenerator&quot;: {
+    &quot;fromDocument&quot;: {
+      &quot;json&quot;: null,
+      &quot;url&quot;: &quot;../wwwroot/openapi/v1.json&quot;,
+      &quot;output&quot;: null,
+      &quot;newLineBehavior&quot;: &quot;Auto&quot;
+    }
+  },
+  &quot;codeGenerators&quot;: {
+    &quot;openApiToTypeScriptClient&quot;: {
+      &quot;className&quot;: &quot;{controller}Client&quot;,
+      &quot;moduleName&quot;: &quot;&quot;,
+      &quot;namespace&quot;: &quot;&quot;,
+      &quot;typeScriptVersion&quot;: 4.3,
+      &quot;template&quot;: &quot;Angular&quot;,
+      &quot;promiseType&quot;: &quot;Promise&quot;,
+      &quot;httpClass&quot;: &quot;HttpClient&quot;,
+      &quot;withCredentials&quot;: false,
+      &quot;useSingletonProvider&quot;: true,
+      &quot;injectionTokenType&quot;: &quot;InjectionToken&quot;,
+      &quot;rxJsVersion&quot;: 7.0,
+      &quot;dateTimeType&quot;: &quot;Date&quot;,
+      &quot;nullValue&quot;: &quot;Undefined&quot;,
+      &quot;generateClientClasses&quot;: true,
+      &quot;generateClientInterfaces&quot;: true,
+      &quot;generateOptionalParameters&quot;: false,
+      &quot;exportTypes&quot;: true,
+      &quot;wrapDtoExceptions&quot;: false,
+      &quot;exceptionClass&quot;: &quot;SwaggerException&quot;,
+      &quot;clientBaseClass&quot;: null,
+      &quot;wrapResponses&quot;: false,
+      &quot;wrapResponseMethods&quot;: [],
+      &quot;generateResponseClasses&quot;: true,
+      &quot;responseClass&quot;: &quot;SwaggerResponse&quot;,
+      &quot;protectedMethods&quot;: [],
+      &quot;configurationClass&quot;: null,
+      &quot;useTransformOptionsMethod&quot;: false,
+      &quot;useTransformResultMethod&quot;: false,
+      &quot;generateDtoTypes&quot;: true,
+      &quot;operationGenerationMode&quot;: &quot;MultipleClientsFromFirstTagAndOperationId&quot;,
+      &quot;includedOperationIds&quot;: [],
+      &quot;excludedOperationIds&quot;: [],
+      &quot;markOptionalProperties&quot;: true,
+      &quot;generateCloneMethod&quot;: false,
+      &quot;typeStyle&quot;: &quot;Class&quot;,
+      &quot;enumStyle&quot;: &quot;Enum&quot;,
+      &quot;useLeafType&quot;: false,
+      &quot;classTypes&quot;: [],
+      &quot;extendedClasses&quot;: [],
+      &quot;extensionCode&quot;: null,
+      &quot;generateDefaultValues&quot;: true,
+      &quot;excludedTypeNames&quot;: [],
+      &quot;excludedParameterNames&quot;: [],
+      &quot;handleReferences&quot;: false,
+      &quot;generateTypeCheckFunctions&quot;: false,
+      &quot;generateConstructorInterface&quot;: true,
+      &quot;convertConstructorInterfaceData&quot;: false,
+      &quot;importRequiredTypes&quot;: true,
+      &quot;useGetBaseUrlMethod&quot;: false,
+      &quot;baseUrlTokenName&quot;: &quot;API_BASE_URL&quot;,
+      &quot;queryNullValue&quot;: &quot;&quot;,
+      &quot;useAbortSignal&quot;: false,
+      &quot;inlineNamedDictionaries&quot;: false,
+      &quot;inlineNamedAny&quot;: false,
+      &quot;includeHttpContext&quot;: false,
+      &quot;templateDirectory&quot;: null,
+      &quot;serviceHost&quot;: null,
+      &quot;serviceSchemes&quot;: null,
+      &quot;output&quot;: &quot;src/app/web-api-client.ts&quot;,
+      &quot;newLineBehavior&quot;: &quot;Auto&quot;
+    }
+  }
+}</file><file path="app/src/Web/ClientApp/package.json">{
+  &quot;name&quot;: &quot;todoapp.web&quot;,
+  &quot;version&quot;: &quot;0.0.0&quot;,
+  &quot;scripts&quot;: {
+    &quot;ng&quot;: &quot;ng&quot;,
+    &quot;start&quot;: &quot;run-script-os&quot;,
+    &quot;prestart&quot;: &quot;npm run generate-api&quot;,
+    &quot;start:windows&quot;: &quot;ng serve --port %PORT%&quot;,
+    &quot;start:default&quot;: &quot;ng serve --port $PORT&quot;,
+    &quot;prebuild&quot;: &quot;npm run generate-api&quot;,
+    &quot;build&quot;: &quot;ng build&quot;,
+    &quot;watch&quot;: &quot;ng build --watch --configuration development&quot;,
+    &quot;test&quot;: &quot;ng test&quot;,
+    &quot;generate-api&quot;: &quot;nswag run /runtime:Net100&quot;
+  },
+  &quot;private&quot;: true,
+  &quot;dependencies&quot;: {
+    &quot;@angular/common&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/compiler&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/core&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/forms&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/platform-browser&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/platform-server&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/router&quot;: &quot;^22.2.2&quot;,
+    &quot;@picocss/pico&quot;: &quot;^2.0.0&quot;,
+    &quot;lucide-angular&quot;: &quot;^1.0.0&quot;,
+    &quot;run-script-os&quot;: &quot;^1.1.6&quot;,
+    &quot;rxjs&quot;: &quot;~7.8.1&quot;,
+    &quot;tslib&quot;: &quot;^2.5.0&quot;,
+    &quot;zone.js&quot;: &quot;~0.16.0&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@angular/build&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/cli&quot;: &quot;^22.2.2&quot;,
+    &quot;@angular/compiler-cli&quot;: &quot;^22.2.2&quot;,
+    &quot;@types/node&quot;: &quot;^26.0.0&quot;,
+    &quot;jsdom&quot;: &quot;^31.0.0&quot;,
+    &quot;nswag&quot;: &quot;^14.8.0&quot;,
+    &quot;typescript&quot;: &quot;~6.0.3&quot;,
+    &quot;vitest&quot;: &quot;^5.0.0&quot;
+  },
+  &quot;overrides&quot;: {
+    &quot;lucide-angular&quot;: {
+      &quot;@angular/common&quot;: &quot;$@angular/common&quot;,
+      &quot;@angular/core&quot;: &quot;$@angular/core&quot;
+    }
+  },
+  &quot;allowScripts&quot;: {
+    &quot;@parcel/watcher&quot;: true,
+    &quot;esbuild&quot;: true,
+    &quot;lmdb&quot;: true,
+    &quot;msgpackr-extract&quot;: true
+  }
+}</file><file path="app/src/Web/ClientApp/proxy.conf.js"></file><file path="app/src/Web/ClientApp/README.md"># TodoApp.Web
+
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 21.1.5.
+
+## Development server
+
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+## Code scaffolding
+
+Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+
+## Build
+
+Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+
+## Running unit tests
+
+Run `ng test` to execute the unit tests via [Vitest](https://vitest.dev).
+
+## Running end-to-end tests
+
+Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+
+## Further help
+
+To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.</file><file path="app/src/Web/ClientApp/tsconfig.app.json">/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  &quot;extends&quot;: &quot;./tsconfig.json&quot;,
+  &quot;compilerOptions&quot;: {
+    &quot;outDir&quot;: &quot;./out-tsc/app&quot;,
+    &quot;types&quot;: []
+  },
+  &quot;files&quot;: [
+    &quot;src/main.ts&quot;
+  ],
+  &quot;include&quot;: [
+    &quot;src/**/*.d.ts&quot;
+  ],
+  &quot;angularCompilerOptions&quot;: {
+    &quot;extendedDiagnostics&quot;: {
+      &quot;checks&quot;: {
+        &quot;nullishCoalescingNotNullable&quot;: &quot;suppress&quot;,
+        &quot;optionalChainNotNullable&quot;: &quot;suppress&quot;
+      }
+    }
+  }
+}</file><file path="app/src/Web/ClientApp/tsconfig.json">{
+  &quot;compileOnSave&quot;: false,
+  &quot;compilerOptions&quot;: {
+    &quot;outDir&quot;: &quot;./dist/out-tsc&quot;,
+    &quot;forceConsistentCasingInFileNames&quot;: true,
+    &quot;esModuleInterop&quot;: true,
+    &quot;strict&quot;: false,
+    &quot;noImplicitReturns&quot;: true,
+    &quot;noFallthroughCasesInSwitch&quot;: true,
+    &quot;sourceMap&quot;: true,
+    &quot;declaration&quot;: false,
+    &quot;experimentalDecorators&quot;: true,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;importHelpers&quot;: true,
+    &quot;target&quot;: &quot;es2022&quot;,
+    &quot;module&quot;: &quot;es2022&quot;,
+    &quot;lib&quot;: [
+      &quot;es2022&quot;,
+      &quot;dom&quot;
+    ],
+    &quot;useDefineForClassFields&quot;: false
+  },
+  &quot;angularCompilerOptions&quot;: {
+    &quot;enableI18nLegacyMessageIdFormat&quot;: false,
+    &quot;strictInjectionParameters&quot;: true,
+    &quot;strictInputAccessModifiers&quot;: true,
+    &quot;strictTemplates&quot;: true
+  }
+}</file><file path="app/src/Web/ClientApp/tsconfig.spec.json">/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  &quot;extends&quot;: &quot;./tsconfig.json&quot;,
+  &quot;compilerOptions&quot;: {
+    &quot;outDir&quot;: &quot;./out-tsc/spec&quot;,
+    &quot;types&quot;: [
+      &quot;node&quot;,
+      &quot;vitest/globals&quot;
+    ]
+  },
+  &quot;include&quot;: [
+    &quot;src/**/*.spec.ts&quot;,
+    &quot;src/**/*.d.ts&quot;
+  ],
+  &quot;angularCompilerOptions&quot;: {
+    &quot;extendedDiagnostics&quot;: {
+      &quot;checks&quot;: {
+        &quot;nullishCoalescingNotNullable&quot;: &quot;suppress&quot;,
+        &quot;optionalChainNotNullable&quot;: &quot;suppress&quot;
+      }
+    }
+  }
+}</file><file path="app/src/Web/Endpoints/TodoItems.cs">public class TodoItems : IEndpointGroup
+⋮----
+public static void Map(RouteGroupBuilder groupBuilder)
+⋮----
+groupBuilder.RequireAuthorization();
+⋮----
+groupBuilder.MapPost(CreateTodoItem);
+groupBuilder.MapPut(UpdateTodoItem, &quot;{id}&quot;);
+groupBuilder.MapPatch(UpdateTodoItemDetail, &quot;UpdateDetail/{id}&quot;);
+groupBuilder.MapDelete(DeleteTodoItem, &quot;{id}&quot;);
+⋮----
+public static async Task&lt;Created&lt;int&gt;&gt; CreateTodoItem(ISender sender, CreateTodoItemCommand command)
+⋮----
+var id = await sender.Send(command);
+⋮----
+return TypedResults.Created($&quot;/{nameof(TodoItems)}/{id}&quot;, id);
+⋮----
+public static async Task&lt;Results&lt;NoContent, BadRequest&gt;&gt; UpdateTodoItem(ISender sender, int id, UpdateTodoItemCommand command)
+⋮----
+return TypedResults.BadRequest();
+⋮----
+await sender.Send(command);
+⋮----
+return TypedResults.NoContent();
+⋮----
+public static async Task&lt;Results&lt;NoContent, BadRequest&gt;&gt; UpdateTodoItemDetail(ISender sender, int id, UpdateTodoItemDetailCommand command)
+⋮----
+if (id != command.Id) return TypedResults.BadRequest();
+⋮----
+public static async Task&lt;NoContent&gt; DeleteTodoItem(ISender sender, int id)
+⋮----
+await sender.Send(new DeleteTodoItemCommand(id));</file><file path="app/src/Web/Endpoints/TodoLists.cs">public class TodoLists : IEndpointGroup
+⋮----
+public static void Map(RouteGroupBuilder groupBuilder)
+⋮----
+groupBuilder.RequireAuthorization();
+⋮----
+groupBuilder.MapGet(GetTodoLists);
+groupBuilder.MapPost(CreateTodoList);
+groupBuilder.MapPut(UpdateTodoList, &quot;{id}&quot;);
+groupBuilder.MapDelete(DeleteTodoList, &quot;{id}&quot;);
+⋮----
+public static async Task&lt;Ok&lt;TodosVm&gt;&gt; GetTodoLists(ISender sender)
+⋮----
+var vm = await sender.Send(new GetTodosQuery());
+⋮----
+return TypedResults.Ok(vm);
+⋮----
+public static async Task&lt;Created&lt;int&gt;&gt; CreateTodoList(ISender sender, CreateTodoListCommand command)
+⋮----
+var id = await sender.Send(command);
+⋮----
+return TypedResults.Created($&quot;/{nameof(TodoLists)}/{id}&quot;, id);
+⋮----
+public static async Task&lt;Results&lt;NoContent, BadRequest&gt;&gt; UpdateTodoList(ISender sender, int id, UpdateTodoListCommand command)
+⋮----
+if (id != command.Id) return TypedResults.BadRequest();
+⋮----
+await sender.Send(command);
+⋮----
+return TypedResults.NoContent();
+⋮----
+public static async Task&lt;NoContent&gt; DeleteTodoList(ISender sender, int id)
+⋮----
+await sender.Send(new DeleteTodoListCommand(id));</file><file path="app/src/Web/Endpoints/Users.cs">public class Users : IEndpointGroup
+⋮----
+public static void Map(RouteGroupBuilder groupBuilder)
+⋮----
+groupBuilder.MapPost(Logout, &quot;logout&quot;).RequireAuthorization();
+⋮----
+public static async Task&lt;Results&lt;Ok, UnauthorizedHttpResult&gt;&gt; Logout(SignInManager&lt;ApplicationUser&gt; signInManager, [FromBody] object empty)
+⋮----
+await signInManager.SignOutAsync();
+return TypedResults.Ok();
+⋮----
+return TypedResults.Unauthorized();</file><file path="app/src/Web/Endpoints/WeatherForecasts.cs">public class WeatherForecasts : IEndpointGroup
+⋮----
+public static void Map(RouteGroupBuilder groupBuilder)
+⋮----
+groupBuilder.RequireAuthorization();
+⋮----
+groupBuilder.MapGet(GetWeatherForecasts);
+⋮----
+public static async Task&lt;Ok&lt;IEnumerable&lt;WeatherForecast&gt;&gt;&gt; GetWeatherForecasts(ISender sender)
+⋮----
+var forecasts = await sender.Send(new GetWeatherForecastsQuery());
+⋮----
+return TypedResults.Ok(forecasts);</file><file path="app/src/Web/Infrastructure/ApiExceptionOperationTransformer.cs">internal sealed class ApiExceptionOperationTransformer : IOpenApiOperationTransformer
+⋮----
+public Task TransformAsync(OpenApiOperation operation, OpenApiOperationTransformerContext context, CancellationToken cancellationToken)
+⋮----
+operation.Responses.TryAdd(&quot;400&quot;, new OpenApiResponse { Description = &quot;Bad Request&quot; });
+⋮----
+.Any(m =&gt; m is IAuthorizeData);
+⋮----
+operation.Responses.TryAdd(&quot;401&quot;, new OpenApiResponse { Description = &quot;Unauthorized&quot; });
+operation.Responses.TryAdd(&quot;403&quot;, new OpenApiResponse { Description = &quot;Forbidden&quot; });</file><file path="app/src/Web/Infrastructure/EndpointRouteBuilderExtensions.cs">public static class EndpointRouteBuilderExtensions
+⋮----
+public static RouteHandlerBuilder MapGet(this IEndpointRouteBuilder builder, Delegate handler, [StringSyntax(&quot;Route&quot;)] string pattern = &quot;&quot;)
+⋮----
+Guard.Against.AnonymousMethod(handler);
+⋮----
+return builder.MapGet(pattern, handler)
+.WithName(handler.Method.Name);
+⋮----
+/// &lt;inheritdoc cref=&quot;EndpointRouteBuilderExtensions&quot;/&gt;
+public static RouteHandlerBuilder MapPost(this IEndpointRouteBuilder builder, Delegate handler, [StringSyntax(&quot;Route&quot;)] string pattern = &quot;&quot;)
+⋮----
+return builder.MapPost(pattern, handler)
+⋮----
+public static RouteHandlerBuilder MapPut(this IEndpointRouteBuilder builder, Delegate handler, [StringSyntax(&quot;Route&quot;)] string pattern)
+⋮----
+return builder.MapPut(pattern, handler)
+⋮----
+public static RouteHandlerBuilder MapPatch(this IEndpointRouteBuilder builder, Delegate handler, [StringSyntax(&quot;Route&quot;)] string pattern)
+⋮----
+return builder.MapPatch(pattern, handler)
+⋮----
+public static RouteHandlerBuilder MapDelete(this IEndpointRouteBuilder builder, Delegate handler, [StringSyntax(&quot;Route&quot;)] string pattern)
+⋮----
+return builder.MapDelete(pattern, handler)</file><file path="app/src/Web/Infrastructure/IdentityApiOperationTransformer.cs">internal sealed class IdentityApiOperationTransformer : IOpenApiOperationTransformer
+⋮----
+public Task TransformAsync(OpenApiOperation operation, OpenApiOperationTransformerContext context, CancellationToken cancellationToken)
+⋮----
+if (_metadata.TryGetValue(key, out var meta) || _metadata.TryGetValue(path, out meta))</file><file path="app/src/Web/Infrastructure/IEndpointGroup.cs">public interface IEndpointGroup
+⋮----
+static abstract void Map(RouteGroupBuilder groupBuilder);</file><file path="app/src/Web/Infrastructure/MethodInfoExtensions.cs">public static class MethodInfoExtensions
+⋮----
+public static bool IsAnonymous(this MethodInfo method) =&gt;
+method.Name.Any(AnonymousMethodChars.Contains);
+⋮----
+public static void AnonymousMethod(this IGuardClause guardClause, Delegate input)
+⋮----
+if (input.Method.IsAnonymous())
+throw new ArgumentException(&quot;The endpoint name must be specified when using anonymous handlers.&quot;);</file><file path="app/src/Web/Infrastructure/ProblemDetailsExceptionHandler.cs">public class ProblemDetailsExceptionHandler : IExceptionHandler
+⋮----
+public async ValueTask&lt;bool&gt; TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
+⋮----
+ValidationException ve =&gt; (StatusCodes.Status400BadRequest, (ProblemDetails)new ValidationProblemDetails(ve.Errors)
+⋮----
+NotFoundException ne =&gt; (StatusCodes.Status404NotFound, new ProblemDetails
+⋮----
+UnauthorizedAccessException =&gt; (StatusCodes.Status401Unauthorized, new ProblemDetails
+⋮----
+ForbiddenAccessException =&gt; (StatusCodes.Status403Forbidden, new ProblemDetails
+⋮----
+await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);</file><file path="app/src/Web/Infrastructure/WebApplicationExtensions.cs">public static class WebApplicationExtensions
+⋮----
+public static WebApplication MapEndpoints(this WebApplication app, Assembly assembly)
+⋮----
+var endpointGroupTypes = assembly.GetExportedTypes()
+.Where(t =&gt; t is { IsAbstract: false, IsInterface: false }
+&amp;&amp; t.IsAssignableTo(typeof(IEndpointGroup)));
+⋮----
+var routePrefix = type.GetProperty(nameof(IEndpointGroup.RoutePrefix))
+⋮----
+var group = app.MapGroup(routePrefix).WithTags(groupName);
+type.GetMethod(nameof(IEndpointGroup.Map))!.Invoke(null, [group]);</file><file path="app/src/Web/Properties/launchSettings.json">{
+  &quot;$schema&quot;: &quot;https://json.schemastore.org/launchsettings.json&quot;,
+  &quot;profiles&quot;: {
+    &quot;http&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: true,
+      &quot;launchBrowser&quot;: true,
+      &quot;launchUrl&quot;: &quot;scalar&quot;,
+      &quot;applicationUrl&quot;: &quot;http://localhost:5022&quot;,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
+      }
+    },
+    &quot;https&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: true,
+      &quot;launchBrowser&quot;: true,
+      &quot;launchUrl&quot;: &quot;scalar&quot;,
+      &quot;applicationUrl&quot;: &quot;https://localhost:7193;http://localhost:5022&quot;,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
+      }
+    }
+  }
+}</file><file path="app/src/Web/Services/CurrentUser.cs">public class CurrentUser : IUser
+⋮----
+private readonly IHttpContextAccessor _httpContextAccessor;
+⋮----
+public List&lt;string&gt;? Roles =&gt; _httpContextAccessor.HttpContext?.User?.FindAll(ClaimTypes.Role).Select(x =&gt; x.Value).ToList();</file><file path="app/src/Web/appsettings.json">{
+  &quot;ConnectionStrings&quot;: {
+    &quot;TodoAppDb&quot;: &quot;DataSource=TodoApp.db;Cache=Shared&quot;
+  },
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;,
+      &quot;Microsoft&quot;: &quot;Warning&quot;,
+      &quot;Microsoft.Hosting.Lifetime&quot;: &quot;Information&quot;
+    }
+  }
+}</file><file path="app/src/Web/DependencyInjection.cs">public static class DependencyInjection
+⋮----
+public static void AddWebServices(this IHostApplicationBuilder builder)
+⋮----
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+⋮----
+builder.Services.AddHttpContextAccessor();
+⋮----
+builder.Services.AddEndpointsApiExplorer();
+⋮----
+builder.Services.AddOpenApi(options =&gt;
+⋮----
+builder.Services.AddCors();
+⋮----
+public static void AddKeyVaultIfConfigured(this IHostApplicationBuilder builder)
+⋮----
+if (!string.IsNullOrWhiteSpace(keyVaultUri))
+⋮----
+builder.Configuration.AddAzureKeyVault(
+new Uri(keyVaultUri),
+new DefaultAzureCredential());</file><file path="app/src/Web/GlobalUsings.cs"></file><file path="app/src/Web/Program.cs">var builder = WebApplication.CreateBuilder(args);
+⋮----
+builder.AddServiceDefaults();
+⋮----
+builder.AddKeyVaultIfConfigured();
+builder.AddApplicationServices();
+builder.AddInfrastructureServices();
+builder.AddWebServices();
+⋮----
+var app = builder.Build();
+⋮----
+if (app.Environment.IsDevelopment())
+⋮----
+await app.InitialiseDatabaseAsync();
+⋮----
+app.UseHsts();
+⋮----
+app.UseHttpsRedirection();
+app.UseCors(static builder =&gt;
+builder.AllowAnyMethod()
+.AllowAnyHeader()
+.AllowAnyOrigin());
+⋮----
+app.UseFileServer();
+⋮----
+app.MapOpenApi();
+app.MapScalarApiReference();
+⋮----
+app.UseExceptionHandler(options =&gt; { });
+⋮----
+app.MapDefaultEndpoints();
+app.MapEndpoints(typeof(Program).Assembly);
+⋮----
+app.MapFallbackToFile(&quot;index.html&quot;);
+⋮----
+app.Run();</file><file path="app/src/Web/Web.csproj">&lt;Project Sdk=&quot;Microsoft.NET.Sdk.Web&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;RootNamespace&gt;TodoApp.Web&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;TodoApp.Web&lt;/AssemblyName&gt;
+    &lt;SpaRoot&gt;ClientApp\&lt;/SpaRoot&gt;
+    &lt;OpenApiDocumentsDirectory&gt;./wwwroot/openapi/&lt;/OpenApiDocumentsDirectory&gt;
+    &lt;OpenApiGenerateDocumentsOptions&gt;--file-name v1&lt;/OpenApiGenerateDocumentsOptions&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Application\Application.csproj&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\Infrastructure\Infrastructure.csproj&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\ServiceDefaults\ServiceDefaults.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Azure.Extensions.AspNetCore.Configuration.Secrets&quot; /&gt;
+    &lt;PackageReference Include=&quot;Azure.Identity&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.Identity.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.OpenApi&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.ApiDescription.Server&quot;&gt;
+      &lt;PrivateAssets&gt;all&lt;/PrivateAssets&gt;
+      &lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers; buildtransitive&lt;/IncludeAssets&gt;
+    &lt;/PackageReference&gt;
+    &lt;PackageReference Include=&quot;Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore.Design&quot;&gt;
+      &lt;PrivateAssets&gt;all&lt;/PrivateAssets&gt;
+      &lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers; buildtransitive&lt;/IncludeAssets&gt;
+    &lt;/PackageReference&gt;
+    &lt;PackageReference Include=&quot;Scalar.AspNetCore&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;Target Name=&quot;PublishRunWebpack&quot; AfterTargets=&quot;ComputeFilesToPublish&quot;&gt;
+    &lt;!-- As part of publishing, ensure the JS resources are freshly built in production mode --&gt;
+    &lt;Exec WorkingDirectory=&quot;$(SpaRoot)&quot; Command=&quot;npm install&quot; /&gt;
+    &lt;Exec WorkingDirectory=&quot;$(SpaRoot)&quot; Command=&quot;npm run build -- --configuration production&quot; /&gt;
+
+    &lt;!-- Include the newly-built files in the publish output --&gt;
+    &lt;ItemGroup&gt;
+      &lt;DistFiles Include=&quot;$(SpaRoot)dist\browser\**;&quot; /&gt;
+      &lt;ResolvedFileToPublish Include=&quot;@(DistFiles-&gt;&apos;%(FullPath)&apos;)&quot; Exclude=&quot;@(ResolvedFileToPublish)&quot;&gt;
+        &lt;RelativePath&gt;wwwroot\%(RecursiveDir)%(FileName)%(Extension)&lt;/RelativePath&gt;
+        &lt;CopyToPublishDirectory&gt;PreserveNewest&lt;/CopyToPublishDirectory&gt;
+        &lt;ExcludeFromSingleFile&gt;true&lt;/ExcludeFromSingleFile&gt;
+      &lt;/ResolvedFileToPublish&gt;
+    &lt;/ItemGroup&gt;
+  &lt;/Target&gt;
+&lt;/Project&gt;</file><file path="app/src/Web/Web.http"># For more info on HTTP files go to https://aka.ms/vs/httpfile
+@Web_HostAddress = https://localhost:7193
+@AuthCookieName = .AspNetCore.Identity.Application
+@AuthCookieValue = &lt;AuthCookieValue&gt;
+
+# GET Identity Account Login
+# Get the @RequestVerificationToken necessary for logging in.
+GET {{Web_HostAddress}}/Identity/Account/Login
+
+###
+
+# POST Identity Account Login
+# Get the @AuthCookieValue necessary for authenticating requests.
+@Email=administrator@localhost
+@Password=Administrator1!
+@RequestVerificationToken=&lt;RequestVerificationToken&gt;
+POST {{Web_HostAddress}}/Identity/Account/Login
+Content-Type: application/x-www-form-urlencoded
+
+Input.Email={{Email}}&amp;Input.Password={{Password}}&amp;__RequestVerificationToken={{RequestVerificationToken}}
+
+###
+
+# GET WeatherForecast
+GET {{Web_HostAddress}}/api/WeatherForecasts
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###
+
+# GET TodoLists
+GET {{Web_HostAddress}}/api/TodoLists
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###
+
+#GET TodoList
+GET {{Web_HostAddress}}/api/TodoLists/1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###
+
+# POST TodoLists
+POST {{Web_HostAddress}}/api/TodoLists
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+Content-Type: application/json
+
+// CreateTodoListCommand
+{
+  &quot;Title&quot;: &quot;Backlog&quot;
+}
+
+###
+
+# PUT TodoLists
+PUT {{Web_HostAddress}}/api/TodoLists/1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+Content-Type: application/json
+
+// UpdateTodoListCommand
+{
+  &quot;Id&quot;: 1,
+  &quot;Title&quot;: &quot;Product Backlog&quot;
+}
+
+###
+
+# DELETE TodoLists
+DELETE {{Web_HostAddress}}/api/TodoLists/1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###
+
+# GET TodoItems
+@PageNumber = 1
+@PageSize = 10
+GET {{Web_HostAddress}}/api/TodoItems?ListId=1&amp;PageNumber={{PageNumber}}&amp;PageSize={{PageSize}}
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###
+
+# POST TodoItems
+POST {{Web_HostAddress}}/api/TodoItems
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+Content-Type: application/json
+
+// CreateTodoItemCommand
+{
+  &quot;ListId&quot;: 1,
+  &quot;Title&quot;: &quot;Eat a burrito 🌯&quot;
+}
+
+###
+
+#PUT TodoItems UpdateItemDetails
+PUT {{Web_HostAddress}}/api/TodoItems/UpdateItemDetails?Id=1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+Content-Type: application/json
+
+// UpdateTodoItemDetailCommand
+{
+  &quot;Id&quot;: 1,
+  &quot;ListId&quot;: 1,
+  &quot;Priority&quot;: 3,
+  &quot;Note&quot;: &quot;This is a good idea!&quot;
+}
+
+###
+
+# PUT TodoItems
+PUT {{Web_HostAddress}}/api/TodoItems/1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+Content-Type: application/json
+
+// UpdateTodoItemCommand
+{
+  &quot;Id&quot;: 1,
+  &quot;Title&quot;: &quot;Eat a yummy burrito 🌯&quot;,
+  &quot;Done&quot;: true
+}
+
+###
+
+# DELETE TodoItem
+DELETE {{Web_HostAddress}}/api/TodoItems/1
+Cookie: {{AuthCookieName}}={{AuthCookieValue}}
+
+###</file></files></repomix>
